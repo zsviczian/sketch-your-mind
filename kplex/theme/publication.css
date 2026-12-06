@@ -3,13 +3,12 @@
   --background-primary: #f9f5d7;
   --background-secondary: #ebdbb2;
   --background-modifier-border: #d5c4a1;
-  --background-modifier-hover: #ffffff11;
+  --background-modifier-hover: #00000011;
   --text-normal: #282828;
   --text-muted: #504945;
   --text-faint: #665c54;
-  --interactive-accent: #ffa100;
-  --interactive-normal: #333333;
-  --interactive-hover: #3f3f3f;
+  --interactive-normal: #ffffff;
+  --interactive-hover: #fafafa;
   --text-on-accent: #000000;
   --kplex-publication-panel: #ebdbb2;
   --kplex-publication-link: #ebdbb2;
@@ -18,8 +17,7 @@
   --link-external-color: #d65d0e;
   --code-background: #ebdbb2;
   --code-normal: #83a598;
-  --blockquote-border-color: #ffa100;
-  --table-border-color: #3c3836;
+  --table-border-color: #d5c4a1;
   --table-header-background: #bdae9366;
   --text-highlight-bg: #fabd2f;
   --color-red: #cc241d;
@@ -35,7 +33,7 @@
   --input-radius: 5px;
   --button-radius: 5px;
   --callout-radius: 8px;
-  --line-height-normal: 24px;
+  --line-height-normal: 1.5;
   --inline-title-weight: 700;
   --inline-title-color: #fabd2f;
   --h1-color: #cc241d;
@@ -75,7 +73,7 @@
   --background-primary: #282828;
   --background-secondary: #1d2021;
   --background-modifier-border: #3c3836;
-  --background-modifier-hover: #ffffff11;
+  --background-modifier-hover: #00000011;
   --text-normal: #fbf1c7;
   --text-muted: #d5c4a1;
   --text-faint: #ebdbb2;
@@ -90,8 +88,7 @@
   --link-external-color: #d65d0e;
   --code-background: #3c3836;
   --code-normal: #83a598;
-  --blockquote-border-color: #ffa100;
-  --table-border-color: #3c3836;
+  --table-border-color: #d5c4a1;
   --table-header-background: #28282833;
   --text-highlight-bg: #d79921;
   --color-red: #cc241d;
@@ -107,7 +104,7 @@
   --input-radius: 5px;
   --button-radius: 5px;
   --callout-radius: 8px;
-  --line-height-normal: 1.5;
+  --line-height-normal: 24px;
   --inline-title-weight: 700;
   --inline-title-color: #fabd2f;
   --h1-color: #cc241d;
