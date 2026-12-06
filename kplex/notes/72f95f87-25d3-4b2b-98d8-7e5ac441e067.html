@@ -1,0 +1,64 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-use-k-plex-through-obsidian-cli" data-publication-fragment="h-use-k-plex-through-obsidian-cli">Use K-Plex through Obsidian CLI</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">Let a terminal script or local assistant inspect your map without a separate server. Obsidian CLI runs JavaScript inside the open application, where it can call the same <code>window.kplexApi.v1</code> interface as an Obsidian script.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-give-an-assistant-the-skill" data-publication-fragment="h-give-an-assistant-the-skill">Give an assistant the skill</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Install the skill for Codex, Claude or another supported assistant with the skills CLI:</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>npx skills add zsviczian/kplex --skill kplex-obsidian-cli
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">Use <code>npx skills update kplex-obsidian-cli</code> to pick up changes. You can also give your assistant the <a href="https://github.com/zsviczian/kplex/blob/main/skills/kplex-obsidian-cli/SKILL.md" rel="noopener noreferrer">current skill file</a>.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">For example:</p>
+<blockquote xmlns="http://www.w3.org/1999/xhtml">
+<p>Use the K-Plex Obsidian CLI skill. In vault <code>&lt;my-vault&gt;</code>, find my workshop plan and explain its direct Child relationships. Report any incomplete coverage. Keep my notes read-only.</p>
+</blockquote>
+<p xmlns="http://www.w3.org/1999/xhtml">For a manual installation, copy the <a href="https://raw.githubusercontent.com/zsviczian/kplex/main/skills/kplex-obsidian-cli/SKILL.md" rel="noopener noreferrer">skill file</a> into a <code>kplex-obsidian-cli</code> folder as <code>SKILL.md</code> using your assistant's installation convention.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">CLI eval has the privileges of your Obsidian session. Run local code you trust. The skill guides access; it does not grant an assistant permission to edit notes, import settings, install plugins or send content elsewhere.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-connect-to-the-intended-vault" data-publication-fragment="h-connect-to-the-intended-vault">Connect to the intended vault</h2>
+<ol xmlns="http://www.w3.org/1999/xhtml">
+<li>In desktop Obsidian, enable <strong>Settings → General → Command line interface</strong> and follow the registration prompt. See <a href="https://help.obsidian.md/cli" rel="noopener noreferrer">Obsidian's CLI setup</a> if the command is unavailable.</li>
+<li>Keep the intended vault open with K-Plex enabled.</li>
+<li>Address it explicitly with <code>vault=...</code> as the first parameter, and verify its path before reading or changing content.</li>
+</ol>
+<p xmlns="http://www.w3.org/1999/xhtml">These terminal examples use POSIX shell quoting. Replace <code>YOUR_VAULT</code> with your open vault's name or ID:</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>obsidian vault=YOUR_VAULT vault info=path
+obsidian vault=YOUR_VAULT eval 'code=JSON.stringify(window.kplexApi.v1.capabilities())'
+obsidian vault=YOUR_VAULT eval 'code=JSON.stringify(window.kplexApi.v1.ontologyGuide({format:"markdown"}))'
+obsidian vault=YOUR_VAULT eval 'code=JSON.stringify(window.kplexApi.v1.search({query:"Workshop",limit:10}))'
+obsidian vault=YOUR_VAULT eval 'code=JSON.stringify(window.kplexApi.v1.canvases())'
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex supplies no separate <code>obsidian kplex:*</code> command family. Use <code>eval</code> and the public API. Do not rely on whichever vault or canvas happens to have focus.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-use-a-canvas-id-from-the-result" data-publication-fragment="h-use-a-canvas-id-from-the-result">Use a canvas ID from the result</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Choose an <code>id</code> returned by <code>canvases()</code>, then read its context:</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>obsidian vault=YOUR_VAULT eval 'code=JSON.stringify(window.kplexApi.v1.context({canvasId:"RETURNED_CANVAS_ID"}))'
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">For a settled Mind Map, return Markdown and its warnings without saving a file:</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>obsidian vault=YOUR_VAULT eval 'code=JSON.stringify(window.kplexApi.v1.exportMarkdown({canvasId:"RETURNED_CANVAS_ID"}))'
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">Check <code>ok</code> before using <code>value</code>, then inspect coverage, truncation and export warnings. See <a href="?node=be274b50-a84e-46c7-8d04-40ac4f440baf" rel="noopener noreferrer">the examples</a> for neighbors, evidence, GraphQL and navigation with readback. Canvas context does not include note bodies; use ordinary Obsidian reading commands when you deliberately need their content.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-run-from-windows-or-a-script" data-publication-fragment="h-run-from-windows-or-a-script">Run from Windows or a script</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">On Windows, use <strong>Obsidian.com</strong> to capture output. A usual installation path is <code>C:\Program Files\Obsidian\Obsidian.com</code>. In PowerShell, a short read without embedded JavaScript string quotes is:</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>&amp; 'C:\Program Files\Obsidian\Obsidian.com' 'vault=YOUR_VAULT' eval 'code=JSON.stringify(window.kplexApi.v1.status())'
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">For scripts with quoted values, pass an argument array rather than building a shell command. Save the following as a local <code>.mjs</code> file, replace the vault name, and run it with Node:</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>import {spawnSync} from 'node:child_process';
+
+const executable = process.env.KPLEX_OBSIDIAN_CLI ??
+  (process.platform === 'win32'
+    ? 'C:\\Program Files\\Obsidian\\Obsidian.com'
+    : 'obsidian');
+const vault = 'YOUR_VAULT';
+const code = 'JSON.stringify(window.kplexApi.v1.search({query:"Workshop",limit:10}))';
+const response = spawnSync(executable,
+  [`vault=${vault}`, 'eval', `code=${code}`],
+  {encoding: 'utf8', timeout: 30_000, maxBuffer: 4 * 1024 * 1024});
+if (response.error || response.status !== 0 || /^Error:/m.test(response.stdout ?? '')) {
+  throw response.error ?? new Error(response.stderr || response.stdout || 'CLI failed');
+}
+const result = JSON.parse(response.stdout.trim().replace(/^=&gt;\s*/, ''));
+console.log(JSON.stringify(result, null, 2));
+if (!result.ok) process.exitCode = 1;
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">Keep evals short and on one line. An <code>Error:</code> response can accompany a zero process exit code. A timeout after an action does not prove nothing happened: reacquire the API and read the affected state before retrying.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-inspect-ontology-usage-for-a-cleanup-proposal" data-publication-fragment="h-inspect-ontology-usage-for-a-cleanup-proposal">Inspect ontology usage for a cleanup proposal</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">After capability discovery, CLI eval can await <code>ontologyDocuments</code> to find stored usage candidates, then await <code>inspectOntologyOccurrences</code> for exact fields in a selected saved note. These are different from passive graph queries: usage reads stored metadata, and occurrence inspection reads the selected source file.</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>obsidian vault=YOUR_VAULT eval 'code=(async()=&gt;JSON.stringify(await window.kplexApi.v1.ontologyDocuments({field:"Explains",limit:20})))()'
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">Keep coverage, continuation and unsupported flags with your analysis. Requesting an audit does not authorize text migration or configuration changes. See <a href="?node=be274b50-a84e-46c7-8d04-40ac4f440baf" rel="noopener noreferrer">the examples</a> for source inspection and reviewed configuration, and give an assistant the updated <a href="?node=5e8ed9ca-5f78-47c7-91f0-82893a02be98" rel="noopener noreferrer">CLI skill</a>.</p>

@@ -1,0 +1,157 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-k-plex-api-examples" data-publication-fragment="h-k-plex-api-examples">K-Plex API examples</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">Find a research topic, inspect its relationships, or hand a map's context to a script. These examples use the public API inside Obsidian: run each complete block in the developer console, or pass it as JavaScript to Obsidian CLI <code>eval</code>.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">The entry point is <strong><code>window.kplexApi.v1</code></strong>, not <code>window.kplexAPI</code>. Read methods return <code>{ok, value, revision, coverage, truncated}</code> on success and <code>{ok: false, error, revision}</code> on failure. Actions return promises. The examples use independent scopes so you can run them more than once.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-learn-the-vocabulary-before-suggesting-a-relationship" data-publication-fragment="h-learn-the-vocabulary-before-suggesting-a-relationship">Learn the vocabulary before suggesting a relationship</h2>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>(() =&gt; {
+  const api = window.kplexApi?.v1;
+  if (!api) throw new Error('Enable K-Plex to use API v1');
+  return {
+    capabilities: api.capabilities(),
+    status: api.status(),
+    guide: api.ontologyGuide({format: 'markdown'}),
+  };
+})()
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">In this vault, the guide explains fields such as <strong>Guide</strong>, <strong>Explains</strong> and <strong>Related</strong>, their roles and inverse partners. Your own vault supplies its own vocabulary. An absent description means no meaning has been authored; a script should not invent one. Configured ontology is readable before the graph finishes preparing.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-find-a-topic-and-inspect-its-neighbors" data-publication-fragment="h-find-a-topic-and-inspect-its-neighbors">Find a topic and inspect its neighbors</h2>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>(() =&gt; {
+  const api = window.kplexApi?.v1;
+  if (!api) throw new Error('Enable K-Plex to use API v1');
+  const matches = api.search({query: 'Workshop plan', limit: 10});
+  if (!matches.ok) return {matches};
+  // Review the matches when adapting this to your own vault.
+  const topic = matches.value.items.find(
+    item =&gt; item.path === '09 Showcase examples/Example - Workshop plan.md'
+  );
+  if (!topic) return {matches, message: 'The example is not in these results'};
+  return {
+    matches,
+    neighbors: api.neighbors({id: topic.id, role: 'child', limit: 20}),
+  };
+})()
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">Use the returned <code>id</code> exactly; it is case-sensitive and need not be a path. Navigation uses a separate physical file path. API roles are <code>parent</code>, <code>child</code>, <code>left</code> (Friend), <code>right</code> (Challenger), <code>previous</code> and <code>next</code>.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Check <code>coverage</code> and <code>truncated</code> on <strong>both</strong> results. Reads inspect already published facts and do not fetch missing sources. <code>requireComplete: true</code> rejects incomplete or truncated reads with <code>INDEX_INCOMPLETE</code>; it does not make them complete. Normal graph result limits default to 40 and allow at most 200. Larger requests can still be limited by work and output budgets.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-ask-why-two-notes-connect" data-publication-fragment="h-ask-why-two-notes-connect">Ask why two notes connect</h2>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>(() =&gt; {
+  const api = window.kplexApi?.v1;
+  if (!api) throw new Error('Enable K-Plex to use API v1');
+  const matches = api.search({query: 'Workshop plan', limit: 10});
+  if (!matches.ok) return {matches};
+  const topic = matches.value.items.find(
+    item =&gt; item.path === '09 Showcase examples/Example - Workshop plan.md'
+  );
+  if (!topic) return {matches};
+  const neighbors = api.neighbors({id: topic.id, role: 'child', limit: 20});
+  if (!neighbors.ok || !neighbors.value.items.length) return {matches, neighbors};
+  const connection = neighbors.value.items[0];
+  return {
+    matches,
+    neighbors,
+    evidence: api.evidence({
+      sourceId: connection.sourceId,
+      targetId: connection.targetId,
+      limit: 128,
+    }),
+  };
+})()
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">Evidence identifies the owning note, physical field or source location, active decisions and overridden contributions. It does not return note bodies or authorize deleting a source. Compare the result with <a href="?node=2dc2dd89-8812-42e0-9c68-2044683385a8" rel="noopener noreferrer">Connection details</a> when investigating an unexpected direction.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-describe-one-open-canvas" data-publication-fragment="h-describe-one-open-canvas">Describe one open canvas</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">First run this to list open canvases and choose the intended <code>id</code>:</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>window.kplexApi.v1.canvases()
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">Then replace <code>RETURNED_CANVAS_ID</code> below with that exact value:</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>(() =&gt; {
+  const api = window.kplexApi.v1;
+  const canvasId = 'RETURNED_CANVAS_ID';
+  return {
+    snapshot: api.canvas({canvasId}),
+    context: api.context({canvasId}),
+  };
+})()
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">Canvas context is Markdown describing the map, not a note-body export. The snapshot distinguishes canonical <code>nodeId</code> values from visual occurrence <code>id</code> values. The same note can have several occurrences. <code>included</code> and <code>inViewport</code> are separate: an offscreen note is not necessarily filtered out.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Canvas IDs expire when a canvas closes or the plugin reloads. Multiple canvases require an explicit choice; omission returns <code>AMBIGUOUS_CANVAS</code>. Reacquire the API after a reload, too.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-navigate-a-chosen-canvas-then-check-it" data-publication-fragment="h-navigate-a-chosen-canvas-then-check-it">Navigate a chosen canvas, then check it</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">This changes the selected canvas's center. Replace the canvas ID and use an existing physical file in your vault.</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>(async () =&gt; {
+  const api = window.kplexApi.v1;
+  const canvasId = 'RETURNED_CANVAS_ID';
+  const action = await api.navigate({
+    canvasId,
+    path: '09 Showcase examples/Example - Workshop plan.md',
+  });
+  return {action, snapshot: api.canvas({canvasId})};
+})()
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">An <code>accepted</code> receipt can precede the finished transition. A <code>completed</code> receipt observes the requested metadata, not finished animation. Re-read the snapshot until the intended <code>canvas.attention</code>/<code>canvas.root</code> and view are present and <code>scenePending</code> is false; check <code>motionPending</code> when camera settling matters. Use a bounded wait and report a pending result rather than retrying navigation repeatedly.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">To choose a view, await <code>api.selectView({canvasId, viewId: 'mindmap'})</code>. The built-in IDs are <code>classic</code> (Compass), <code>mindmap</code> and <code>wuxing</code> (Facets). Use <code>api.selectPreset({canvasId, presetId})</code> for an available preset in the current view; obtain IDs from <code>api.configuration.list()</code> rather than guessing display labels.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-return-a-mind-map-as-markdown" data-publication-fragment="h-return-a-mind-map-as-markdown">Return a Mind Map as Markdown</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">With the chosen canvas already showing a settled Mind Map:</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>(() =&gt; {
+  const api = window.kplexApi.v1;
+  const canvasId = 'RETURNED_CANVAS_ID';
+  const snapshot = api.canvas({canvasId});
+  if (!snapshot.ok) return {snapshot};
+  if (snapshot.value.scenePending) return {snapshot, message: 'Read again after the scene settles'};
+  return {
+    snapshot,
+    exported: api.exportMarkdown({canvasId, expectedRevision: snapshot.revision}),
+  };
+})()
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">Inspect <code>exported.value.markdown</code> and <code>exported.value.warnings</code> after checking <code>exported.ok</code>. The API uses visible ontology labels by default and returns text without writing a file or copying to the clipboard. Use <code>subtreeOccurrenceId</code> with an exact occurrence ID from that canvas to export one admitted branch. Current filters and folds limit scope; offscreen constructed rows are retained.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">PNG export is available in K-Plex's interface, <strong>not</strong> through API v1. Check <code>capabilities()</code> for supported exporters. The native Markdown dialog works in all three views; the API's Markdown operation requires a committed Mind Map.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-combine-read-queries-with-graphql" data-publication-fragment="h-combine-read-queries-with-graphql">Combine read queries with GraphQL</h2>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>window.kplexApi.v1.query({
+  query: `query Find($q: String!) {
+    search(query: $q, limit: 10) {
+      items { id name kind path }
+      truncated
+      coverage { scope complete pending }
+    }
+  }`,
+  variables: {q: 'Workshop'},
+  operationName: 'Find',
+})
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">Check the outer <code>ok</code> <strong>and</strong> <code>value.errors</code>. A successful envelope can contain individual field errors. GraphQL supplies read queries, not mutations or subscriptions. The <a href="https://github.com/zsviczian/kplex/blob/main/docs/PUBLIC_API.md" rel="noopener noreferrer">API reference</a> documents schema discovery, revision checks, configuration import and limits.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-find-documents-using-an-ontology-field" data-publication-fragment="h-find-documents-using-an-ontology-field">Find documents using an ontology field</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">This example reads one bounded page of stored usage for <strong>Explains</strong> in this Help vault. It does not read note bodies or start indexing. Discover the optional operation before using it:</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>(async () =&gt; {
+  const api = window.kplexApi?.v1;
+  const capabilities = api?.capabilities();
+  if (!capabilities?.ok ||
+      !capabilities.value.operations.includes('ontologyDocuments') ||
+      typeof api.ontologyDocuments !== 'function') {
+    return {message: 'This K-Plex version does not offer ontology usage lookup'};
+  }
+  return await api.ontologyDocuments({field: 'Explains', limit: 20});
+})()
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">Read <code>value.documents</code> alongside coverage and <code>value.cursor</code>. A page can be empty and still have a continuation. For more results, pass that cursor with the same field; successful continuations consume their token. Cursors expire, and source changes or reload can invalidate them. Exhausting a posting list does <strong>not</strong> prove the field is absent from the whole vault. This pagination belongs to ontology usage, not ordinary search or neighbors.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-inspect-exact-fields-in-one-saved-note" data-publication-fragment="h-inspect-exact-fields-in-one-saved-note">Inspect exact fields in one saved note</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Use a selected path and request all relevant names together. In this vault:</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>(async () =&gt; {
+  const api = window.kplexApi?.v1;
+  const capabilities = api?.capabilities();
+  if (!capabilities?.ok ||
+      !capabilities.value.operations.includes('inspectOntologyOccurrences') ||
+      typeof api.inspectOntologyOccurrences !== 'function') {
+    return {message: 'This K-Plex version does not offer occurrence inspection'};
+  }
+  return await api.inspectOntologyOccurrences({
+    path: '03 Build and edit/Date properties and daily notes.md',
+    fields: ['Guide', 'Related'],
+    limit: 100,
+  });
+})()
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">This explicitly reads that saved Markdown file. The result identifies physical field occurrences, syntax and an exact-content snapshot, without returning bodies or values. Check unsupported and truncated results. Body key ranges use half-open UTF-16 offsets in the inspected text; YAML fields instead expose a logical key. Do not use old offsets after another edit, and do not overwrite an unsaved editor buffer.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-reuse-ontology-suggestions" data-publication-fragment="h-reuse-ontology-suggestions">Reuse ontology suggestions</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">An input integration can call <code>completeOntology({text, cursor, limit: 20})</code> after discovering that optional operation. Supply the current input text and its UTF-16 caret offset; your configured triggers determine whether it matches. Suggestions carry canonical field names, roles, inverse partners and descriptions. Description matches help find a term, but the inserted value is still the actual property name.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Completion needs settings, not a prepared graph. The consumer owns the popup, insertion wrapper and caret; it must recheck the current input, API instance and configuration before applying a selection. See <a href="https://github.com/zsviczian/kplex/blob/main/docs/PUBLIC_API.md#complete-ontology-fields-in-external-inputs" rel="noopener noreferrer">the completion contract</a>.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-review-a-consolidation-before-changing-it" data-publication-fragment="h-review-a-consolidation-before-changing-it">Review a consolidation before changing it</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">For an approved cleanup, <code>previewOntologyConfiguration({edits})</code> can prepare assignments, inverse pairs, descriptions or removals. Review its exact before/after definitions and conflicts. Only an explicitly approved, current preview should be passed to <code>applyOntologyConfiguration({previewId, confirm: true})</code>; an expired or stale preview needs a new review.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">These methods change <strong>K-Plex configuration</strong>, not the field names in notes. A saved receipt can still report pending graph refresh; inspect verified readback rather than replaying a potentially completed write. Use <a href="https://github.com/zsviczian/kplex/blob/main/docs/ONTOLOGY_CONSOLIDATION.md" rel="noopener noreferrer">the worked consolidation guide</a> for backups, exact note edits, template handling and interruption recovery. The <a href="?node=5e8ed9ca-5f78-47c7-91f0-82893a02be98" rel="noopener noreferrer">CLI skill</a> includes this workflow without granting migration permission.</p>

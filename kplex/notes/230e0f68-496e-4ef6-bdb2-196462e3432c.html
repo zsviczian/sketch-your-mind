@@ -1,0 +1,227 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-k-plex-0-0-4-release-notes" data-publication-fragment="h-k-plex-0-0-4-release-notes">K-Plex 0.0.4 — release notes</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">Checking what changed in this version? Read the published notes below, or follow the guide links for current instructions.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Published:</strong> 2026-09-22 · <a href="https://github.com/zsviczian/kplex/releases/tag/0.0.4" rel="noopener noreferrer">Original GitHub release</a></p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-explore-these-changes-in-k-plex-help" data-publication-fragment="h-explore-these-changes-in-k-plex-help">Explore these changes in K-Plex Help</h2>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li><a href="?node=6d3c3baf-ab96-467b-8194-c20974ad3c24" rel="noopener noreferrer">Build and edit</a></li>
+<li><a href="?node=2e81cc79-3a16-4660-8662-2676b85df17f" rel="noopener noreferrer">Navigate and explore</a></li>
+</ul>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-original-published-release-notes" data-publication-fragment="h-original-published-release-notes">Original published release notes</h2>
+<blockquote xmlns="http://www.w3.org/1999/xhtml" data-callout="note">
+<p>Historical record
+The text below comes from the published GitHub release, not a retrospective reconstruction. Follow the links above to the living Help pages, which may describe newer behavior.</p>
+</blockquote>
+<p xmlns="http://www.w3.org/1999/xhtml">This release is a major performance, stability, and workflow update to K-Plex.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">There are more things in here than I can list. I have probably missed a number of new features. Explore, enjoy, and let me know what you think.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">The focus has been on making K-Plex practical for large real-world vaults, improving mobile/iPad reliability, simplifying relationship editing, and making the Plex behave more like a responsive spatial workspace rather than a graph that constantly redraws itself.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-much-faster-startup-and-large-vault-indexing" data-publication-fragment="h-much-faster-startup-and-large-vault-indexing">Much faster startup and large-vault indexing</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex now uses a substantially redesigned indexing architecture.</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>The persistent graph cache is stored in IndexedDB.</li>
+<li>Startup restores a small usable neighborhood first so the Plex can appear before the complete graph has finished hydrating.</li>
+<li>The remainder of the cached graph and relationship evidence loads progressively in the background.</li>
+<li>Cached snapshots are generation-based and published transactionally, so an interrupted write does not replace the previous complete snapshot.</li>
+<li>Parsed Markdown metadata is cached per file, modification time, and parser version.</li>
+<li>Resolved neighbor maps are cached as well, avoiding unnecessary relationship recomputation on warm startup.</li>
+<li>IndexedDB maintenance is kept away from the interactive editing path where possible.</li>
+<li>Interrupted cold indexing can reuse already persisted body records instead of restarting from file zero.</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">This work also resolves the major iPad stability problem encountered with large vaults during initial indexing.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">On iOS, K-Plex uses more conservative batching, frequent cooperative yields, bounded in-memory caches, and a low-memory body-cache warmup before constructing the complete graph.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-incremental-indexing-while-you-work" data-publication-fragment="h-incremental-indexing-while-you-work">Incremental indexing while you work</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Editing one note no longer means rebuilding the entire K-Plex index.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex now:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>reparses only changed Markdown files;</li>
+<li>removes and rebuilds only relationship evidence associated with those files;</li>
+<li>resolves only affected relationship pairs;</li>
+<li>patches only affected search-index entries;</li>
+<li>queues body-cache persistence behind the interactive graph update;</li>
+<li>coalesces frequent metadata/autosave events;</li>
+<li>avoids unnecessary graph updates when a file's K-Plex-relevant semantics did not change.</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">This is especially important for <code>.excalidraw.md</code> files and other large Markdown files.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">The body parser now scans fenced regions without splitting megabyte-scale Excalidraw JSON payloads into thousands of temporary strings. Large drawing-data changes therefore have much less indexing overhead when the graph-relevant Markdown content has not changed.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-stable-graph-updates" data-publication-fragment="h-stable-graph-updates">Stable graph updates</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Graph refreshes caused by Obsidian Sync, metadata-cache updates, autosave, or background indexing no longer automatically recenter the Plex.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">The user's current camera and scroll position are preserved.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">New nodes are added to the existing scene and surrounding nodes may move where necessary to make room, but the workspace itself stays where the user left it.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-improved-animation" data-publication-fragment="h-improved-animation">Improved animation</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Navigation now uses positional scene animation rather than simply fading between layouts.</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>Nodes present in both scenes visibly move to their new positions.</li>
+<li>Newly appearing nodes enter with motion from the appropriate relationship direction.</li>
+<li>The new central node transitions slightly faster than the surrounding scene.</li>
+<li>Animation speed is configurable from 0/off through 2×.</li>
+<li>Reduced-motion settings are respected.</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">Section folding is treated separately and does not trigger graph recentering.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-expand-markdown-notes-into-sections" data-publication-fragment="h-expand-markdown-notes-into-sections">Expand Markdown notes into sections</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">The central Markdown note can now be expanded into its heading hierarchy.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Sections are runtime-only and are not added to the persistent vault index.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">The section view includes:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>nested heading hierarchy;</li>
+<li>compact document-outline styling;</li>
+<li>dedicated orthogonal tree connectors separate from semantic relationship connectors;</li>
+<li>folding and unfolding of individual branches;</li>
+<li>recursive Fold all / Unfold all actions;</li>
+<li>projection of hidden descendant relationships to the nearest visible folded section;</li>
+<li>preservation of the original section in relationship provenance;</li>
+<li>direct opening of a heading in the source Markdown note.</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">Markdown central nodes now also display a small fold/unfold square directly on the node, so sections can be opened without using the context menu.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Non-Markdown central nodes do not display this control.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-relationship-creation-redesigned" data-publication-fragment="h-relationship-creation-redesigned">Relationship creation redesigned</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Adding a Parent, Child, Friend, or Challenger now uses one compact relationship dialog.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">The same dialog is available from gates and from dedicated Command Palette actions, making it possible to assign hotkeys to:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>Add child</li>
+<li>Add parent</li>
+<li>Add friend</li>
+<li>Add challenger</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">The dialog includes:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>fuzzy note search;</li>
+<li>fuzzy ontology search;</li>
+<li>result lists that remain closed until typing starts;</li>
+<li>result lists that float outside the modal when viewport space allows;</li>
+<li>highlighted matching text fragments;</li>
+<li>Markdown as the default new-note type;</li>
+<li>optional Excalidraw creation when Excalidraw is installed;</li>
+<li>filename validation before creation;</li>
+<li>duplicate-name checking;</li>
+<li>Ctrl/Cmd+Enter for the current primary action.</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">Selecting an existing note does not immediately close the dialog. The user can still change the ontology field and then press Link.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">When typing a new filename, Markdown and Excalidraw creation buttons remain disabled until the name is valid and unused.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Escape now behaves naturally with fuzzy results:</p>
+<ol xmlns="http://www.w3.org/1999/xhtml">
+<li>first Escape closes the open suggestion list while preserving the typed value;</li>
+<li>a second Escape closes the modal.</li>
+</ol>
+<p xmlns="http://www.w3.org/1999/xhtml">New files follow Obsidian's configured New note location, including locations relative to the current central note.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-remembered-ontology-choices" data-publication-fragment="h-remembered-ontology-choices">Remembered ontology choices</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">The ontology selector defaults to the normal ontology for the requested relationship:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>Parent</li>
+<li>Child</li>
+<li>Friend</li>
+<li>Challenger</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">If the user chooses another ontology field, K-Plex remembers that choice as the default for the next relationship of that type.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Typing a previously unknown ontology field automatically adds it to the relevant K-Plex ontology configuration.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-relationship-provenance-and-explanation" data-publication-fragment="h-relationship-provenance-and-explanation">Relationship provenance and explanation</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex retains the evidence that caused a relationship to exist.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Explain relationship can show evidence originating from:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>YAML/frontmatter ontology;</li>
+<li>body ontology;</li>
+<li>ordinary Obsidian links;</li>
+<li>folder and tag structure;</li>
+<li>URLs;</li>
+<li>dates and Daily Notes;</li>
+<li>section-level Markdown content.</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex intentionally gives frontmatter ontology precedence over conflicting body ontology from the same declaring note/target pair.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Conflicting body evidence is not discarded. It remains visible in Explain relationship as overridden evidence.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">For Markdown-backed evidence, the explanation dialog now includes Navigate actions. These open a native Markdown tab and jump to the relevant property or link location using ephemeral editor state.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">This also works for <code>.excalidraw.md</code> files by opening their Markdown source when provenance navigation is requested.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-unlink-relationships" data-publication-fragment="h-unlink-relationships">Unlink relationships</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Connector context menus now include Unlink connection.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">If a relationship is caused by exactly one editable frontmatter ontology declaration, K-Plex removes that declaration directly.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">If the relationship has multiple sources, comes from body text, or is otherwise ambiguous, K-Plex opens Explain relationship instead of guessing which source the user intended to remove.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-better-relationship-editing" data-publication-fragment="h-better-relationship-editing">Better relationship editing</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Dragging an existing related node to another relationship area continues to support reclassification, but the update path is now incremental.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex uses relationship provenance to prefer editing the source that already defines the relationship.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">The UI applies the move optimistically while Obsidian writes and reindexes the affected note, avoiding the previous jump-back / full-rebuild behavior.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-new-note-flair" data-publication-fragment="h-new-note-flair">New-note flair</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">When a newly created or newly linked note appears in the Plex, it receives a short visual highlight so the user can immediately find it.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">If the note appears inside a scrollable relationship zone, K-Plex scrolls that zone to the new node first.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">If an active zone filter prevents the new node from being visible, the filter control is highlighted instead.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-rename-notes-from-k-plex" data-publication-fragment="h-rename-notes-from-k-plex">Rename notes from K-Plex</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">File-backed nodes now provide Rename note… in their context menu.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Renaming uses Obsidian's native <code>FileManager.renameFile()</code> API so Obsidian handles link updates and normal vault bookkeeping.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-companion-sidecar-improvements" data-publication-fragment="h-companion-sidecar-improvements">Companion sidecar improvements</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">The companion sidecar remains a real native Obsidian tab/pane adjacent to K-Plex.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">It can be positioned:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>left;</li>
+<li>right;</li>
+<li>above;</li>
+<li>below.</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">New Sidecar settings allow Markdown documents to default to either Reading view or Edit mode.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Closing K-Plex no longer closes the companion document.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex can also be folded away while a sidecar is open. The K-Plex tab group is hidden and a small unfold control remains on the document edge, allowing the document to temporarily use the available split space.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Moving or detaching the companion document preserves normal Obsidian behavior.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-simplified-note-tab-synchronization" data-publication-fragment="h-simplified-note-tab-synchronization">Simplified note-tab synchronization</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Synchronization uses three understandable states:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>not linked to a note tab;</li>
+<li>linked to the most recent note tab;</li>
+<li>pinned to one fixed note tab.</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">There are also explicit one-shot actions:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>Sync most recent note tab with K-Plex</li>
+<li>Sync K-Plex with most recent note tab</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">The interface uses Obsidian-oriented terms such as note and tab instead of Workspace API terminology.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-mobile-and-touch-improvements" data-publication-fragment="h-mobile-and-touch-improvements">Mobile and touch improvements</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex now has explicit touch interaction instead of relying on desktop mouse behavior translated by the browser.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Improvements include:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>one-finger panning;</li>
+<li>two-finger pinch zoom;</li>
+<li>pinch starting over thoughts and connectors;</li>
+<li>touch-safe relationship dragging;</li>
+<li>direct touch navigation;</li>
+<li>long-press node and connector context menus;</li>
+<li>protection against Obsidian workspace-edge gestures stealing Plex interactions;</li>
+<li>mobile-aware rendering reductions during active pinch gestures.</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">Phone, tablet, desktop, normal-tab, pop-out, and sidepanel layouts can maintain their own density and column profiles.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-layout-and-density-improvements" data-publication-fragment="h-layout-and-density-improvements">Layout and density improvements</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Relationship regions now have independent height constraints and scroll independently when required.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex supports:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>separate parent, child, friend/challenger, and sibling height limits;</li>
+<li>up to 300 nodes per region;</li>
+<li>zone-level filtering;</li>
+<li>global Plex filtering;</li>
+<li>configurable parent/child columns;</li>
+<li>density up to 4.0;</li>
+<li>smaller sibling nodes and descendants;</li>
+<li>straight or curved connectors.</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">Friend and Challenger areas are symmetrical and sparse lateral lists remain close to the central working area.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-search-bookmarks-and-navigation" data-publication-fragment="h-search-bookmarks-and-navigation">Search, bookmarks, and navigation</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Search supports fuzzy title, alias, and path matching with exact/prefix matches ranked more strongly.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Empty search prioritizes:</p>
+<ol xmlns="http://www.w3.org/1999/xhtml">
+<li>Obsidian Bookmarks / legacy Starred;</li>
+<li>K-Plex pins;</li>
+<li>the normal node list.</li>
+</ol>
+<p xmlns="http://www.w3.org/1999/xhtml">Past-node navigation history and persistent pins remain separate.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-settings-cleanup" data-publication-fragment="h-settings-cleanup">Settings cleanup</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Settings are now organized as:</p>
+<ol xmlns="http://www.w3.org/1999/xhtml">
+<li>Graph</li>
+<li>Ontology</li>
+<li>Appearance</li>
+<li>Sidecar</li>
+<li>Compatibility</li>
+</ol>
+<p xmlns="http://www.w3.org/1999/xhtml">Compatibility is intentionally last.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">The three project/resource links at the top of Settings share one row whenever enough horizontal space is available.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-excalibrain-compatibility" data-publication-fragment="h-excalibrain-compatibility">ExcaliBrain compatibility</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex remains compatible with the classic ExcaliBrain ontology and a substantial portion of its settings model while using its own React renderer and indexing architecture.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex and classic ExcaliBrain can coexist because K-Plex uses its own plugin ID.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Compatible ExcaliBrain settings can be imported automatically on first use or manually from the Compatibility settings page.</p>
+<hr xmlns="http://www.w3.org/1999/xhtml" />
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Full Changelog</strong>: https://github.com/zsviczian/kplex/compare/0.0.3...0.0.4</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-previous-and-next" data-publication-fragment="h-previous-and-next">Previous and next</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">← <a href="?node=29a57673-f7ec-4330-aa9a-caf973a19ef3" rel="noopener noreferrer">Previous release</a> · <a href="?node=2feae86a-8fee-4f7f-ab55-dc3daf9a107c" rel="noopener noreferrer">All releases</a> · <a href="?node=7e54a4d2-cf2f-47c0-893d-1ebb15e22792" rel="noopener noreferrer">Next release →</a></p>

@@ -1,0 +1,62 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-understanding-index-status" data-publication-fragment="h-understanding-index-status">Understanding index status</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">Know whether to keep working or wait for more context. Read the status for the current graph separately from wider indexing and web-link discovery.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><img src="./assets/985b5a6b4db60a304a363ccaf77aa6b8000503144d081e534a1873d9da64998a.png" alt="" loading="lazy" decoding="async" /></p>
+<p xmlns="http://www.w3.org/1999/xhtml"><em>The status details explain the current preparation phase. This capture shows the real update in progress while the help notes were being edited.</em></p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-read-the-status-for-your-task" data-publication-fragment="h-read-the-status-for-your-task">Read the status for your task</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">The indicator near <strong>K-Plex</strong> explains what is happening. Open its details when you need more context.</p>
+<table xmlns="http://www.w3.org/1999/xhtml">
+<thead>
+<tr>
+<th>Status or cue</th>
+<th>What it means for you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Waiting for K-Plex to open</strong></td>
+<td>Preparation is deferred until a canvas is opened.</td>
+</tr>
+<tr>
+<td><strong>Background indexing paused</strong></td>
+<td>Pending automatic work waits for K-Plex focus at zero background effort.</td>
+</tr>
+<tr>
+<td><strong>Background indexing reduced</strong></td>
+<td>K-Plex is inactive and working at reduced background effort.</td>
+</tr>
+<tr>
+<td><strong>Cache save waiting for K-Plex focus</strong></td>
+<td>A new complete-cache save will start when K-Plex has focus. An already-started save is allowed to finish.</td>
+</tr>
+<tr>
+<td><strong>Preparing local graph</strong></td>
+<td>The selected note's neighborhood is still being prepared.</td>
+</tr>
+<tr>
+<td><strong>Local graph ready</strong></td>
+<td>You can work with this neighborhood even if wider discovery continues.</td>
+</tr>
+<tr>
+<td><strong>≥</strong> beside a gate count</td>
+<td>This is a lower bound; more related notes may arrive.</td>
+</tr>
+<tr>
+<td><strong>Local graph counts unavailable</strong></td>
+<td>A complete local count is not available; it does not mean every part of K-Plex has failed.</td>
+</tr>
+<tr>
+<td>Web-link discovery still running</td>
+<td>Some website results may appear later.</td>
+</tr>
+</tbody>
+</table>
+<p xmlns="http://www.w3.org/1999/xhtml">An <strong>Eager</strong> index can show whole-vault progress. <strong>On demand</strong> describes the requested neighborhood instead; it is not a promise that every note in the vault is already prepared. Choose the behavior for your devices in <a href="?node=6939a407-fd21-4e0a-a6ac-4ff9c73b24cd" rel="noopener noreferrer">On demand vs Eager</a>.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-keep-working-while-context-arrives" data-publication-fragment="h-keep-working-while-context-arrives">Keep working while context arrives</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Try navigating to the particular note you need. Filename and path search can work while richer relationships are still loading. A new file can be saved and discoverable before every connection has refreshed.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Read completion messages carefully. If an edit is saved but its graph refresh is pending, use the offered recovery action rather than creating a duplicate note or repeatedly saving the same change.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-if-the-visible-result-stays-wrong" data-publication-fragment="h-if-the-visible-result-stays-wrong">If the visible result stays wrong</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Clear filters and inspect the affected connection's <a href="?node=2dc2dd89-8812-42e0-9c68-2044683385a8" rel="noopener noreferrer">details</a>. If needed, <a href="?node=cd3626a4-264b-431b-a6f5-a961cb10f7c5" rel="noopener noreferrer">capture diagnostics</a> before restarting, rebuilding or purging. Mention what you were trying to do and which status you saw.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">An unfinished website inventory alone is not a reason to purge the cache. Use the <a href="?node=01f5afc5-f42e-4d7b-bbbe-90c3ed4d4ab4" rel="noopener noreferrer">troubleshooting checklist</a> to choose a smaller first step.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-distinguish-recovery-from-ordinary-edits" data-publication-fragment="h-distinguish-recovery-from-ordinary-edits">Distinguish recovery from ordinary edits</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">During startup, a cached graph can be visible while broader validation continues. Check the progress details for the current phase and counts rather than assuming that a visible map means all changes are validated. A gate showing <strong>…</strong> has not yet obtained its count; it is not zero.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Eager mode maintains the completed graph as files change. Ordinary editing or Sync should not require a fresh full preparation on every navigation. If progress stops advancing or repeatedly starts over, capture diagnostics before clearing anything. Include whether Sync was active and whether you had just created, moved or deleted a note or folder.</p>

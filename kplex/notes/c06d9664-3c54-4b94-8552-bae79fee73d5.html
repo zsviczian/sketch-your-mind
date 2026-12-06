@@ -1,0 +1,41 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-manage-and-clean-up-ontology" data-publication-fragment="h-manage-and-clean-up-ontology">Manage and clean up ontology</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">Found a misspelled relationship property, or want to understand where a field is used? Manage ontology helps you find its notes and choose a clear, consistent meaning.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-find-a-field" data-publication-fragment="h-find-a-field">Find a field</h2>
+<ol xmlns="http://www.w3.org/1999/xhtml">
+<li>Open <strong>Settings → K-Plex → Ontology → Manage ontology</strong>.</li>
+<li>Search for part of a property name, its paired name or its description. Use the role filter to narrow the list; <strong>Unassigned</strong> is useful when cleaning up unfamiliar fields.</li>
+<li>Open a row to assign a role, configure <strong>Pair with</strong>, or inspect the existing assignment. Paired fields appear together.</li>
+</ol>
+<p xmlns="http://www.w3.org/1999/xhtml">In this vault, search for <strong>Guide</strong>. Its partner <strong>Explains</strong> describes the same hierarchy from the opposite endpoint. See <a href="?node=87c84b13-9bb3-4c63-b1a7-e79eb32cdb54" rel="noopener noreferrer">Ontology and relationship fields</a> before changing the direction of an existing pair.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><img src="./assets/c1c6f954d21805eddda7a6b1ef10df8261a5a23df22bf886e5937527f181e401.png" alt="" loading="lazy" decoding="async" /></p>
+<p xmlns="http://www.w3.org/1999/xhtml"><em>Search for Guide to see its paired Explains assignment without changing either note property.</em></p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-define-a-field-when-you-need-it" data-publication-fragment="h-define-a-field-when-you-need-it">Define a field when you need it</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">In <strong>Pair with</strong>, type the missing partner's property name and choose <strong>Create … as paired field</strong>. Save to define both fields together; the partner receives the reciprocal role. You do not need to add the new property to a note first.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">When adding or specifying ontology for a connection, choose <strong>Create ontology…</strong> in its <strong>Note property</strong> selector. Define the field and optional partner, then return to the connection with the saved field selected. Confirm the connection to apply it to the note. Creating a definition alone does not change note properties.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-explain-when-to-use-a-field" data-publication-fragment="h-explain-when-to-use-a-field">Explain when to use a field</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Open a field in <strong>Manage ontology</strong> and fill in <strong>Description</strong>. For a pair, use <strong>Paired field description</strong> for the opposite endpoint. Each physical property has its own explanation; the description is optional and allows up to 1,000 characters.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">For example, describe <strong>Guide</strong> as “The broader guide this note belongs to” and <strong>Explains</strong> as “Topics this guide helps the reader understand.” Use wording that fits your own vault. Save to keep the descriptions, Cancel to leave them unchanged, or clear a description and save to remove it.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Descriptions appear in the manager and ontology suggestions. They also become available to scripts through the public API. They do not rename fields, change roles or edit notes. See <a href="?node=b87f5b73-d1ba-488f-833a-dff04bbcaecf" rel="noopener noreferrer">Automation and scripting</a> for using the same vocabulary in a local assistant.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-see-the-documents-behind-it" data-publication-fragment="h-see-the-documents-behind-it">See the documents behind it</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Open the field, then select <strong>Show documents</strong>. The list uses information already available to K-Plex; opening it does not start an extra whole-vault indexing pass.</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>Type a keyword to filter document names and paths.</li>
+<li>Open an item in K-Plex to explore its context, or use its separate action to open it in a new Obsidian tab.</li>
+<li>Copy the list as Markdown when you want a cleanup checklist or a record of the affected notes.</li>
+<li>Use <strong>Refresh</strong> after editing a note. A list can be incomplete while indexing continues; zero results are not a substitute for reviewing incomplete coverage.</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml"><img src="./assets/71c97856f4c3402d8a957ad588b0ab5e651f773c04998b8672d4ff1ea5f65c5c.png" alt="" loading="lazy" decoding="async" /></p>
+<p xmlns="http://www.w3.org/1999/xhtml"><em>Documents using Explains, filtered to Use cases. The separate row actions open a canvas or an Obsidian tab; the top button copies the filtered list.</em></p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-remove-stale-discoveries" data-publication-fragment="h-remove-stale-discoveries">Remove stale discoveries</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">After correcting the field in the actual notes, return to <strong>Manage ontology</strong> and select <strong>Refresh counts</strong>. An <strong>Unassigned</strong> field with zero matching documents disappears from the list. An assigned field remains available at zero uses because its configuration may be intentional.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">The manager does not rename note properties for you. Removing an assignment changes K-Plex's interpretation; it does not remove that property or its links from Markdown. Inspect <a href="?node=2dc2dd89-8812-42e0-9c68-2044683385a8" rel="noopener noreferrer">Connection details and evidence</a> before removing a relationship source.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Try it:</strong> search for <strong>Explains</strong>, open <strong>Show documents</strong>, and filter for <strong>Use cases</strong>. Open one result in K-Plex, then compare it with the note's frontmatter in Obsidian.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-related-help" data-publication-fragment="h-related-help">Related help</h2>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li><a href="?node=87c84b13-9bb3-4c63-b1a7-e79eb32cdb54" rel="noopener noreferrer">Ontology and relationship fields</a> — roles, pairs and ordinary note properties.</li>
+<li><a href="?node=75fd7308-e44c-4c6c-87ab-1f05290c1d6c" rel="noopener noreferrer">Remove one relationship source</a> — remove one authored contribution safely.</li>
+<li><a href="?node=2e8e358c-c824-4596-8293-315bce7438e3" rel="noopener noreferrer">Garden your vault</a> — make cleanup part of normal exploration.</li>
+</ul>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-prepare-a-reviewed-cleanup-with-a-local-assistant" data-publication-fragment="h-prepare-a-reviewed-cleanup-with-a-local-assistant">Prepare a reviewed cleanup with a local assistant</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">The public API can list stored documents using a field and inspect exact ontology occurrences in selected saved notes. An assistant can propose spelling repairs, consistent terms, inverse pairs and role changes, then preview configuration changes for review. See <a href="?node=be274b50-a84e-46c7-8d04-40ac4f440baf" rel="noopener noreferrer">the ontology API examples</a> and the CLI skill.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Changing a definition or description does not rename fields in notes. Usage lists can be incomplete, even when their pages are exhausted. Review the actual affected files and templates, keep a backup, and approve configuration changes and text migrations separately.</p>

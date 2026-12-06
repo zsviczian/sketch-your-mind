@@ -1,0 +1,17 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-example-date-and-a-daily-note" data-publication-fragment="h-example-date-and-a-daily-note">Example - Date and a daily note</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">See how a date connects a meeting to its day. Center this example and compare its Date relationship with its ordinary Parent relationship.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><img src="./assets/0473a6bd0f4a3ce65a814d19328295b51da02fe3d908bf5edd22a7c1028fe5a2.png" alt="" loading="lazy" decoding="async" /></p>
+<p xmlns="http://www.w3.org/1999/xhtml"><em>The Date example connects to its daily note as well as its broader topic. These are separate reasons for the two relationships.</em></p>
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>This note contains a real native Date value in its properties.</strong> Its <code>Date</code> value is <code>2026-10-09</code> (see the YAML at the top of the file). A companion file named <code>2026-10-09.md</code> exists in this vault root.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-try-it" data-publication-fragment="h-try-it">Try it</h2>
+<ol xmlns="http://www.w3.org/1999/xhtml">
+<li>Enable Obsidian's <strong>Daily notes</strong> core plugin (already enabled in the supplied vault), use the default <code>YYYY-MM-DD</code> format and the vault root as the Daily Notes location, and ensure this note's <code>Date</code> field has the native <strong>Date</strong> property type.</li>
+<li>Center this note in K-Plex. With <strong>Default Date role = Parent</strong>, the note for <strong>2026-10-09</strong> can appear as a <strong>Parent</strong>. This example also has a separate <code>Parent</code> property pointing to <strong>Meeting notes and daily notes</strong>—the two have different evidence sources.</li>
+<li>Choose another <strong>Default Date role</strong> under <strong>Settings → K-Plex → Canvas behavior → Relationship behavior</strong>. K-Plex should reinterpret just the unconfigured scalar Date link without rewriting the date.</li>
+<li>Explicitly map the <code>Date</code> field in <strong>Ontology → Relationship fields</strong> (for instance, as <strong>Challenger</strong>) and observe that the explicit mapping takes priority. Restore the default when finished if this is a shared help vault.</li>
+</ol>
+<blockquote xmlns="http://www.w3.org/1999/xhtml" data-callout="important">
+<p>What if the date node doesn't appear?
+Obsidian must recognize the field as Date and resolve its Daily Notes target under the active format/folder. If your Obsidian Daily Notes configuration differs, the sample is still a useful written example; inspect its Date property and refer to the <a href="?node=163a03fa-7316-4c97-9ec5-e49b5878021c" rel="noopener noreferrer">Date properties and daily notes</a> guide.</p>
+</blockquote>
+<p xmlns="http://www.w3.org/1999/xhtml">Use <strong>Connection details</strong> on the Date edge to inspect its Date-property origin. Edit the scalar date in Obsidian rather than trying to remove it as a standard wiki-link.</p>

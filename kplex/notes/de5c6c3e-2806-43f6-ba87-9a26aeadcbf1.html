@@ -1,0 +1,14 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-unlink-and-delete" data-publication-fragment="h-unlink-and-delete">Unlink and delete</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">Disconnect two ideas, or remove a note entirely. Choose the action that changes only what you intend: a relationship source or the file itself.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><img src="./assets/f8b5133b28710b00b1e8ea260409d4821c43fe648cea288c44ef65ebdeffc537.png" alt="" loading="lazy" decoding="async" /></p>
+<p xmlns="http://www.w3.org/1999/xhtml"><em>Open a connection's context menu to inspect its details before choosing an edit.</em></p>
+<p xmlns="http://www.w3.org/1999/xhtml">Deleting a Markdown-backed node uses Obsidian's normal trash workflow. The graph node can remain as a ghost if references still point to the deleted file, including when that node is currently centered. K-Plex can automatically remove references stored in note properties, but it does <strong>not</strong> rewrite arbitrary Markdown-body links for you.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">If body references remain, K-Plex can show <strong>Remaining references</strong> so you can review and remove them at the source. Choose <strong>Never show this again</strong> in the report or change <strong>Show the Remaining references dialog</strong> under <strong>Canvas behavior → Navigation &amp; interaction</strong>.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Right-click a folder node to <strong>Rename</strong> or <strong>Delete folder</strong>. Folder deletion follows Obsidian's trash workflow and has a separate <strong>Confirm before deleting folders</strong> preference. When Obsidian deletes a file or folder, K-Plex removes its saved paths from Past nodes and fixed pins.</p>
+<blockquote xmlns="http://www.w3.org/1999/xhtml" data-callout="warning">
+<p>[!warning]
+Treat relationship editing and deletion as real vault edits. Keep backups and use test notes when learning the workflows.</p>
+</blockquote>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-unlink-from-either-end" data-publication-fragment="h-unlink-from-either-end">Unlink from either end</h2>
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Unlink connection</strong> looks for the editable declaration in the note that owns it. If Note B has a property linking to Note A, centering Note A still lets you remove that property contribution from B. Inspect the source note and field before confirming; other evidence may keep the visible connection alive.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Delete placeholder…</strong> also works when only Markdown-body links remain. It opens <strong>Remaining references</strong>, explains why the placeholder is still present, and lets you open the referring notes to edit their links manually. It does not silently rewrite prose.</p>

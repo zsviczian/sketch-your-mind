@@ -1,0 +1,99 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-on-demand-vs-eager" data-publication-fragment="h-on-demand-vs-eager">On demand vs Eager</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">Want K-Plex ready sooner on your desktop, but to wait until needed on your phone? Set when preparation starts and how much it prepares separately for each device.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-start-at-launch-or-first-use" data-publication-fragment="h-start-at-launch-or-first-use">Start at launch or first use</h2>
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Prepare index before opening K-Plex</strong> allows preparation at plugin startup, including loading saved index data. Turn it off to wait until a canvas opens. A restored canvas counts as open, even in an inactive tab or sidebar. Saved history and pins alone do not start preparation; an explicit rebuild does.</p>
+<table xmlns="http://www.w3.org/1999/xhtml">
+<thead>
+<tr>
+<th>Device</th>
+<th>Default preparation</th>
+<th>Default strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td>At plugin startup</td>
+<td>Eager</td>
+</tr>
+<tr>
+<td>Tablet</td>
+<td>At first canvas opening</td>
+<td>On demand</td>
+</tr>
+<tr>
+<td>Phone</td>
+<td>At first canvas opening</td>
+<td>On demand</td>
+</tr>
+</tbody>
+</table>
+<p xmlns="http://www.w3.org/1999/xhtml">Missing device preferences receive these defaults on upgrade. Your saved device choices are preserved. The older single indexing-mode choice does not override the new defaults for all devices.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Deferring preparation avoids starting that pipeline in a session where you never open K-Plex. The first opening may take longer. Once admitted, closing and reopening a canvas reuses the same session rather than starting everything over.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><img src="./assets/8fc2033f4c48887f46c91c8daee435079d3b5c5d11299e7095f21c541a8a471d.png" alt="" loading="lazy" decoding="async" /></p>
+<p xmlns="http://www.w3.org/1999/xhtml"><em>The running demo shows the default startup switches and strategies for all three device types.</em></p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-choose-the-strategy" data-publication-fragment="h-choose-the-strategy">Choose the strategy</h2>
+<table xmlns="http://www.w3.org/1999/xhtml">
+<thead>
+<tr>
+<th></th>
+<th><strong>On demand</strong></th>
+<th><strong>Eager</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First goal</td>
+<td>Prepare the notes needed for the requested canvas</td>
+<td>The same useful foreground graph</td>
+</tr>
+<tr>
+<td>Wider work</td>
+<td>More relationships are prepared as you explore</td>
+<td>Also prepares the full index in the background</td>
+</tr>
+<tr>
+<td>Saved results</td>
+<td>Reused when valid</td>
+<td>Reused when valid</td>
+</tr>
+<tr>
+<td>Relationship meaning</td>
+<td>The same ontology and precedence</td>
+<td>The same ontology and precedence</td>
+</tr>
+</tbody>
+</table>
+<p xmlns="http://www.w3.org/1999/xhtml">Both the startup choice and strategy apply after <strong>restarting Obsidian or reloading K-Plex</strong>. Changing them does not stop, clear or restart the current index. These are device preferences, not K-Plex theme settings.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Background indexing speed</strong> is different: it applies immediately. <strong>Responsive (recommended)</strong> gives Obsidian more time between background tasks; <strong>Faster</strong> can finish work sooner at greater foreground cost.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-choose-what-happens-when-k-plex-loses-focus" data-publication-fragment="h-choose-what-happens-when-k-plex-loses-focus">Choose what happens when K-Plex loses focus</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">In <strong>Indexing config → When K-Plex is inactive</strong>, set <strong>Background effort</strong> independently of startup and strategy. This applies when another tab or pane is active, or when you use another application—even if K-Plex remains visible beside your editor.</p>
+<table xmlns="http://www.w3.org/1999/xhtml">
+<thead>
+<tr>
+<th>Background effort</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0 — Paused</strong></td>
+<td>Pending changes wait for K-Plex focus.</td>
+</tr>
+<tr>
+<td><strong>1–99</strong></td>
+<td>Indexing continues with reduced effort. The default is <strong>10</strong>.</td>
+</tr>
+<tr>
+<td><strong>100 — Same as foreground</strong></td>
+<td>Indexing uses the selected foreground speed.</td>
+</tr>
+</tbody>
+</table>
+<p xmlns="http://www.w3.org/1999/xhtml"><img src="./assets/162ddb64df5a0715557d2edf907f4218ce7f4c51e39aa6e7f4efd1a635d822ce.png" alt="" loading="lazy" decoding="async" /></p>
+<p xmlns="http://www.w3.org/1999/xhtml"><em>Desktop: Background effort is set to the default 10. Moving it to 0 pauses automatic work while K-Plex is inactive.</em></p>
+<p xmlns="http://www.w3.org/1999/xhtml">Changes apply immediately in both indexing strategies. K-Plex's brand mark dims when it is inactive. Select its canvas again to let it catch up. Choose <strong>Paused</strong> if ongoing preparation makes writing or drawing less smooth; allow more effort if you prefer indexing to progress while you work elsewhere.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Initial index preparation finishes uninterrupted. New complete-cache saves wait for K-Plex focus; a save that has already started finishes after you switch away. Pausing background indexing does not clear saved progress or change your notes.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Web links retain their own background discovery after preparation starts. Local readiness does not mean every URL is already known. See <a href="?node=3c8d8f37-e43b-41a2-87fc-37853b178dfb" rel="noopener noreferrer">Web link indexing</a>.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">While waiting for first use, diagnostics can report <strong>Waiting for K-Plex to open</strong>. Once open, On-demand readiness describes the selected neighborhood; Eager can show genuine full-index progress. See <a href="?node=6f7bec4c-5c0d-4da7-8a79-3d2f722ecdfa" rel="noopener noreferrer">Understanding index status</a>.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Choose the defaults that fit when you use K-Plex. You can change them later without changing your notes.</p>

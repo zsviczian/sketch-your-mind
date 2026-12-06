@@ -1,0 +1,56 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-choose-layouts-and-read-classification" data-publication-fragment="h-choose-layouts-and-read-classification">Choose layouts and read classification</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">Arrange categories so comparisons or next steps are easy to see. Then use the status areas to tell a genuine data gap from a note that needs attention.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-choose-an-arrangement" data-publication-fragment="h-choose-an-arrangement">Choose an arrangement</h2>
+<table xmlns="http://www.w3.org/1999/xhtml">
+<thead>
+<tr>
+<th>Layout</th>
+<th>Useful for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Circular</strong></td>
+<td>Comparing several perspectives around one idea without a first-to-last direction</td>
+</tr>
+<tr>
+<td><strong>Concentric rectangles</strong></td>
+<td>Showing layers of context around the focus</td>
+</tr>
+<tr>
+<td><strong>Horizontal spread</strong></td>
+<td>Reading a sequence across the canvas</td>
+</tr>
+<tr>
+<td><strong>Vertical stack</strong></td>
+<td>Reading stages down the canvas or placing the focus beside a sequence</td>
+</tr>
+<tr>
+<td><strong>Quadrants</strong></td>
+<td>Comparing exactly four categories, such as two choices on two axes</td>
+</tr>
+</tbody>
+</table>
+<p xmlns="http://www.w3.org/1999/xhtml">Choose the layout in the preset editor. Horizontal and vertical layouts let you choose where the focus sits and reverse the category placement. Quadrants need four categories; other category counts use a fallback arrangement.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Set category width and height defaults in the preset, or resize an area on the canvas. Wider areas can fit cards in more columns; taller areas show more rows. Overflow stays inside an area so the focus remains accessible. Canvas resize choices and preset defaults serve different purposes: a preset establishes the starting dimensions, while a particular canvas can retain its own area sizes.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">For a linear workflow, guides can use arrows, plain lines or no visible line, with optional captions and per-step overrides. They explain the order of categories; only note connectors represent actual note relationships.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><img src="./assets/9dc668b86d0cc84c5d87f11917bd7d6a10594954e0030bbbc54942e0f899dbe7.png" alt="" loading="lazy" decoding="async" /></p>
+<p xmlns="http://www.w3.org/1999/xhtml"><em>The desktop Learning route example uses Vertical stack with the focus to the left. Wider category areas arrange these cards side by side.</em></p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-understand-the-four-sources" data-publication-fragment="h-understand-the-four-sources">Understand the four sources</h2>
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Markdown property</strong> reads the named Markdown field. <strong>Note type</strong> reads the configured Note type value. <strong>Tags</strong> checks the note's actual tags in their displayed form, including the leading <code>#</code>. All three compare against the exact values configured for each category.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Category rule</strong> combines conditions through the same visual condition editor and Code syntax used by Graph Lenses. For example, <code>note.learningMode == "read" and note.sessionSize == "short"</code> places a short reading guide in one quadrant. <code>note</code> refers to the candidate; <code>this</code> can refer to the focused note. Rules using relationship evidence need a real relationship context; the focus does not have a made-up relationship to itself.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-wu-xing-five-phases" data-publication-fragment="h-wu-xing-five-phases">Wu Xing: Five Phases</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">The built-in <strong>Wu Xing</strong> preset follows Dumo Guo's Five Phases convention. Its default Markdown property is <code>status</code>: 🟢 Wood, 🔴 Fire, 🟤 Earth, 🟡 Metal and 🔵 Water. Use one emoji, or repeated values for the same phase; English phase IDs are also accepted aliases. Wood appears at the top, followed clockwise by Fire, Earth, Metal and Water. The focused note remains centered with its phase badge.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">The relative labels change as you focus another note: what shares my phase, what I generate, what I regulate, what regulates me and what generates me. This is an interpretation of saved phases, separate from the actual recorded relationships that supply note connectors. Generating and regulating guides connect the phase regions as explanations; they do not create or edit relationships.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Opening or navigating does not assign a phase. Missing, conflicting or unavailable information has no automatic Wood reference. Older saved presets retain their configured property and aliases, so inspect <strong>Property name</strong> if your notes use <code>phase</code> instead of <code>status</code>.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-read-status-before-making-a-decision" data-publication-fragment="h-read-status-before-making-a-decision">Read status before making a decision</h2>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li><strong>Unassigned:</strong> no configured category matches. A missing property can be a legitimate reason.</li>
+<li><strong>Conflicting:</strong> more than one category matches. A note with two relevant tags is a useful example, not necessarily an error.</li>
+<li><strong>Checking:</strong> required local metadata is being prepared.</li>
+<li><strong>Cannot classify:</strong> the needed metadata, value structure, rule or relationship context is unavailable.</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">You can combine these into <strong>Diagnostics</strong> or keep separate areas, choose the dock position and hide empty status areas. Combined diagnostics keeps a badge on each note so the reason stays visible. Missing information is not evidence that a rule is false.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Compare <a href="?node=9d30a61c-07b3-4c1b-8a4f-7d1d82fcdb56" rel="noopener noreferrer">the tag example</a> with <a href="?node=3b11f8a6-c18e-437e-9848-698420b6effd" rel="noopener noreferrer">the rule example</a> to see why both classification and uncertainty matter.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><img src="./assets/283887bcea772893f0f15bf8088a50d32421595991795b36125dd339af65a0c6.png" alt="" loading="lazy" decoding="async" /></p>
+<p xmlns="http://www.w3.org/1999/xhtml"><em>The desktop tag example uses Circular. Its separate Conflicting area preserves Sidecar’s two matching topics rather than guessing a winner.</em></p>

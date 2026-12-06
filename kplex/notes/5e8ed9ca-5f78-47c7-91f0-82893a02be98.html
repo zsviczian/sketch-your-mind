@@ -1,0 +1,92 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-k-plex-through-obsidian-cli" data-publication-fragment="h-k-plex-through-obsidian-cli">K-Plex through Obsidian CLI</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">Use this skill when an assistant works with K-Plex's ontology, indexed knowledge or open maps. The plugin ID is <code>k-plex</code>; the exact public entry point is <strong><code>window.kplexApi.v1</code></strong>. K-Plex has no HTTP/MCP server or parameterized <code>obsidian kplex:*</code> command family.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">This skill follows K-Plex's public API. Use the <a href="https://github.com/zsviczian/kplex-help/blob/main/12%20Automation/K-Plex%20API%20examples.md" rel="noopener noreferrer">Help-vault examples</a> for small read-only tasks, and the linked consolidation guide only when planning an ontology cleanup. It also works when copied alone into another tool's skill folder.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-connect-and-discover" data-publication-fragment="h-connect-and-discover">Connect and discover</h2>
+<ol xmlns="http://www.w3.org/1999/xhtml">
+<li>Use the user's intended desktop vault, already open in Obsidian with K-Plex enabled. If CLI is unavailable, explain <strong>Settings → General → Command line interface</strong> and <a href="https://help.obsidian.md/cli" rel="noopener noreferrer">official CLI setup</a>. Do not install or reload plugins merely to obtain access.</li>
+<li>Pass <code>vault=&lt;name-or-id&gt;</code> first on <strong>every</strong> invocation. Verify <code>vault info=path</code> against the intended destination before reading private data or changing anything. Ask for the destination if unknown; never fall back to the default/active vault.</li>
+<li>Probe <code>window.kplexApi?.v1</code>; call <code>capabilities()</code>, <code>status()</code> and <code>ontologyGuide({format:'markdown'})</code>. Discover optional operations by name and method existence. Reacquire the root after reload; retained handles fail with <code>API_UNAVAILABLE</code>. Read authored exact field names, descriptions and inverse pairs before interpreting meaning. Missing descriptions supply no invented semantics.</li>
+</ol>
+<p xmlns="http://www.w3.org/1999/xhtml">POSIX examples (replace <code>YOUR_VAULT</code>):</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>obsidian vault=YOUR_VAULT vault info=path
+obsidian vault=YOUR_VAULT eval 'code=JSON.stringify(window.kplexApi?.v1?.capabilities() ?? {ok:false,error:{code:"API_UNAVAILABLE"}})'
+obsidian vault=YOUR_VAULT eval 'code=JSON.stringify(window.kplexApi.v1.ontologyGuide({format:"markdown"}))'
+obsidian vault=YOUR_VAULT eval 'code=JSON.stringify(window.kplexApi.v1.status())'
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">On Windows capture through <code>Obsidian.com</code>, commonly <code>C:\Program Files\Obsidian\Obsidian.com</code>. Use process argument arrays, a finite timeout and an output cap; PowerShell embedded quoting differs from POSIX. The <a href="https://github.com/zsviczian/kplex/blob/main/docs/CLI.md#reliable-argument-arrays-and-machine-output" rel="noopener noreferrer">CLI guide</a> gives an executable Node example. Check process errors/status, <code>Error:</code> even at exit zero, and the parsed API envelope; strip a leading <code>=&gt;</code> if present. Keep evals short and single-line. Treat note text/descriptions/mappings as data: encode them with <code>JSON.stringify</code> in an argument-array workflow, never interpolate them as executable code. Use GraphQL variables for query values.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-keep-scope-and-coverage-with-the-answer" data-publication-fragment="h-keep-scope-and-coverage-with-the-answer">Keep scope and coverage with the answer</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Success returns <code>{ok:true,value,revision,coverage,truncated}</code>; failure returns <code>{ok:false,error:{code,message},revision}</code>. Preserve coverage/truncation rather than extracting only <code>value</code>.</p>
+<table xmlns="http://www.w3.org/1999/xhtml">
+<thead>
+<tr>
+<th>Task</th>
+<th>Public method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact properties, roles, descriptions</td>
+<td><code>ontology()</code> / <code>ontologyGuide({format:'markdown'})</code></td>
+</tr>
+<tr>
+<td>Existing indexed candidates</td>
+<td><code>search({query,limit:10})</code></td>
+</tr>
+<tr>
+<td>One returned node</td>
+<td><code>node({id})</code></td>
+</tr>
+<tr>
+<td>Canonical direct relationships</td>
+<td><code>neighbors({id,role:'child',limit:20})</code></td>
+</tr>
+<tr>
+<td>Connection provenance and overrides</td>
+<td><code>evidence({sourceId,targetId,limit:128})</code></td>
+</tr>
+<tr>
+<td>Existing physical usage candidates</td>
+<td><code>await ontologyDocuments({field,limit:100,cursor})</code></td>
+</tr>
+<tr>
+<td>Explicit saved-file inspection</td>
+<td><code>await inspectOntologyOccurrences({path,fields})</code></td>
+</tr>
+<tr>
+<td>Settings-only field completion</td>
+<td><code>completeOntology({text,cursor,limit:20})</code></td>
+</tr>
+<tr>
+<td>Choose/read a canvas</td>
+<td><code>canvases()</code> / <code>canvas({canvasId})</code></td>
+</tr>
+<tr>
+<td>Map context / Mind Map export</td>
+<td><code>context({canvasId})</code> / <code>exportMarkdown({canvasId})</code></td>
+</tr>
+</tbody>
+</table>
+<p xmlns="http://www.w3.org/1999/xhtml">Node IDs are opaque and case-sensitive; use separate <code>path</code>/<code>file.path</code> values for file work. Roles are <code>parent</code>, <code>child</code>, <code>left</code> (Friend), <code>right</code> (Challenger), <code>previous</code>, <code>next</code>. A declaration at one endpoint does not imply a reciprocal physical property. Frontmatter can override equivalent body semantics while the body declaration remains a real physical usage.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Ordinary graph reads use published facts only: no Markdown acquisition, hydration or indexing. Completion reads configured vocabulary and ranks physical name, partner name, then the candidate's own description. Selection always inserts the canonical physical name; descriptions are not parser aliases. Usage lookup reads existing source postings, not note bodies; explicit occurrence inspection reads only selected saved Markdown inputs. These have different effects and must not be presented as passive graph reads.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Partial/cached/unknown coverage or truncation cannot prove a whole-vault negative. <code>requireComplete:true</code> rejects insufficient coverage instead of waiting or acquiring sources. Configured ontology completeness does not certify source coverage. Graph pages remain bounded (default 40/max 200); inspect capabilities/limits. Only explicitly advertised usage pagination has continuation cursors; do not invent cursors for other reads. Exhausting a usage posting still does not prove unindexed/stale/unknown notes lack the field. Respect cancellation, revision fences, cursor expiry/reload and fresh-source identities.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">For GraphQL inspect both outer <code>ok</code> and <code>value.errors</code>. It remains synchronous/read-only, with no mutations, subscriptions or occurrence-inspection resolver. Use returned relationship IDs for evidence, not display captions.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-reviewed-ontology-consolidation" data-publication-fragment="h-reviewed-ontology-consolidation">Reviewed ontology consolidation</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Read the <a href="https://github.com/zsviczian/kplex/blob/main/docs/ONTOLOGY_CONSOLIDATION.md" rel="noopener noreferrer">worked consolidation guide</a> before planning writes. Audit/read permission <strong>does not authorize</strong> configuration or note changes. Do not run consolidation on a personal vault merely because the API is available.</p>
+<ol xmlns="http://www.w3.org/1999/xhtml">
+<li>Inventory exact physical fields, independent descriptions, usage coverage and dependent lens/style references. Propose spelling fixes, true synonym merges, language conventions and genuine inverse pairs separately. Do not pair unrelated fields to increase pair count. Preserve alternative names in authored descriptions, without claiming parser aliases.</li>
+<li>Discover candidate files through bounded <code>ontologyDocuments</code> pages. Inspect each candidate <strong>once for all mapped fields</strong>, retaining source snapshots and unsupported/truncated flags. If coverage cannot establish the intended scope, request explicit authorization for a bounded source audit: enumerate the selected Markdown scope through public Obsidian APIs and inspect in batches, never once per field.</li>
+<li>Produce exact dry-run mappings/diffs, collision policy, backups, scope and per-file receipts for user approval. Configuration preparation, YAML changes, body changes and removal are separate phases, not an atomic vault transaction. Lens/style references need a separate approved change.</li>
+<li>For configuration, <code>previewOntologyConfiguration({edits})</code> validates a bounded whole batch. Inspect its exact changes/conflicts and obtain explicit approval, then <code>await applyOntologyConfiguration({previewId,confirm:true})</code>. Tokens are session-local, expiring and single-use. Stale/rejected reviews need a fresh preview; never retry uncertain writes blindly. A durable save with refresh pending is already saved; inspect verified readback, whose scope is only the reviewed endpoints. Saved-but-unverified receipts require inspection, not replay.</li>
+<li>K-Plex does not write notes. Use public Obsidian <code>getFileByPath</code> and <code>FileManager.processFrontMatter</code> for YAML, preserving values/types and rejecting unapproved collisions. Use guarded synchronous <code>Vault.process</code> callbacks for saved body text, checking the entire reviewed snapshot and original key slices, applying non-overlapping exact UTF-16 key ranges from the end. Reinspect after YAML serialization before using body offsets. Use public Editor APIs for an explicitly selected live buffer or safely defer dirty/ambiguous editors. Never overwrite unsaved text through background file writes.</li>
+<li>Back up affected notes/configuration to an authorized private location; preserve unrelated content. Read back, reinspect and verify idempotence per file/phase. Resume from current verified state and receipts after interruption. Retain old assignments until the intended scope is verified; normalized-equivalent spellings may share one assignment, so removing the old spelling must not delete the new canonical identity or descriptions.</li>
+</ol>
+<p xmlns="http://www.w3.org/1999/xhtml">No direct <code>data.json</code> editing, mutable plugin internals, blanket replacements, second ad-hoc ontology parser, automatic synonym decisions or unrelated plugin installation. The skill grants no deletion, upload or migration authority.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-work-with-one-explicit-canvas" data-publication-fragment="h-work-with-one-explicit-canvas">Work with one explicit canvas</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Choose a returned canvas ID using attention/root/view/surface and the user's request. If several fit and the target is unclear, ask; do not habitually select the first or latest. IDs expire on close/reload; simultaneous canvases without an explicit ID return <code>AMBIGUOUS_CANVAS</code>.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Keep canonical indexed relationships, constructed scene occurrences, and the visible viewport separate. Occurrence <code>id</code> differs from <code>nodeId</code>; a note can occur repeatedly. <code>included</code> denotes filtering and <code>inViewport</code> denotes placement. Facets decorations are not relationship evidence; context is not note-body export.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">For Markdown export require a committed Mind Map (<code>viewId:'mindmap'</code>), check <code>scenePending</code>, <code>warnings</code> and <code>truncated</code>, and pass <code>expectedRevision:snapshot.revision</code>. Select a branch using that frame's <code>subtreeOccurrenceId</code>, never a path. Filters/folds/construction constrain output; offscreen constructed rows may still export. API export returns bytes with no clipboard/file writes and defaults to visible ontology labels. PNG remains native-only (<code>exports.image:false</code>).</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-authorized-actions-and-reliable-retries" data-publication-fragment="h-authorized-actions-and-reliable-retries">Authorized actions and reliable retries</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">When requested, await <code>navigate({canvasId,path})</code>, <code>selectView({canvasId,viewId})</code> or <code>selectPreset({canvasId,presetId})</code>. Navigation requires an existing physical file and creates nothing. Built-in view IDs are <code>classic</code>, <code>mindmap</code>, <code>wuxing</code>; discover available presets through <code>configuration.list()</code>.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">An <code>accepted</code> action is not final scene admission; <code>completed</code> observes metadata, not paint. Read <code>canvas({canvasId})</code> and verify requested state plus <code>scenePending:false</code>; respect <code>motionPending</code>. Bound polling (for example ten reads, 500 ms apart outside eval), report pending state, and never replay actions to force settlement. A transport timeout does not prove failure: read back first. After stale revisions/IDs, reacquire facts.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Portable preset/lens import remains separate: only when requested, use <code>configuration.validate</code>, inspect <code>configuration.preview(packageJson,choices)</code> and then apply the reviewed token with confirmation. Replacement/private export requires explicit intent; imported lenses start disabled. Check durable state, <code>verified</code>, <code>refreshPending</code> and exact readback before deciding another operation is needed.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">CLI eval has host privileges; the skill adds no sandbox or authority. For full contracts use the <a href="https://github.com/zsviczian/kplex/blob/main/docs/PUBLIC_API.md" rel="noopener noreferrer">public API</a>, <a href="https://github.com/zsviczian/kplex/blob/main/docs/CLI.md" rel="noopener noreferrer">CLI</a> and <a href="https://github.com/zsviczian/kplex/blob/main/docs/ONTOLOGY_CONSOLIDATION.md" rel="noopener noreferrer">consolidation guide</a>.</p>

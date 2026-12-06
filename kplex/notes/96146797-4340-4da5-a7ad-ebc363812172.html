@@ -1,0 +1,55 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-actions-and-shortcuts" data-publication-fragment="h-actions-and-shortcuts">Actions and shortcuts</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">Want K-Plex actions to be easier to reach? Choose local keyboard shortcuts, publish useful actions to Obsidian's Command Palette, or use both.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><img src="./assets/d62777f75915a4fb2f074d0d4d2d61496bf74996fbdc63c845d3bd737aa1c007.png" alt="" loading="lazy" decoding="async" /></p>
+<p xmlns="http://www.w3.org/1999/xhtml"><em>Actions and shortcuts lets you find an action and keep its local key separate from its Obsidian command setting.</em></p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-find-and-change-a-shortcut" data-publication-fragment="h-find-and-change-a-shortcut">Find and change a shortcut</h2>
+<ol xmlns="http://www.w3.org/1999/xhtml">
+<li>Open <strong>Actions and shortcuts</strong>. Search for an action name, or use the keyboard/search-by-hotkey control to find a shortcut.</li>
+<li>Choose <strong>All</strong>, <strong>Assigned</strong>, <strong>Assigned by me</strong>, <strong>Unassigned</strong>, or <strong>Conflicts</strong> to narrow the list. The <strong>Conflicts</strong> count includes local clashes and relevant Obsidian-wide overlaps.</li>
+<li>Record a new binding with the native shortcut control. K-Plex supports <strong>up to four graph-local shortcuts per action</strong>; you can also remove a binding, explicitly disable an action's local shortcuts, or reset it to the current default.</li>
+<li>Choose <strong>Physical key</strong> for position-based matching or <strong>Logical key</strong> to match the character your keyboard produces. Physical matching is the starting choice when recording, especially useful for Option/Alt combinations that produce accented characters. Changes save immediately.</li>
+<li>Use the separate <strong>Publish as an Obsidian command</strong> control to expose or hide a command from Obsidian's Command Palette. For globally active shortcuts, open <strong>Obsidian Settings → Hotkeys</strong> and assign one to that published command.</li>
+</ol>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-resolve-conflicts-before-relying-on-keys" data-publication-fragment="h-resolve-conflicts-before-relying-on-keys">Resolve conflicts before relying on keys</h2>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li><strong>Red shortcut chips</strong> identify collisions with another K-Plex local action. The relevant action names appear inline; two locally ambiguous bindings run <strong>neither</strong> action until you resolve the conflict.</li>
+<li>Warnings with a <strong>globe</strong> describe a shortcut also used by an Obsidian command. They are advisory and separate from a K-Plex/K-Plex local collision. A same-action published Obsidian binding is informational.</li>
+<li>Some physical-key versus character-key overlaps depend on your keyboard layout and are marked as <em>possible</em>.</li>
+<li>K-Plex does <strong>not</strong> delete either conflicting saved assignment automatically. Remove, change or reset one yourself.</li>
+</ul>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-focus-and-compatibility" data-publication-fragment="h-focus-and-compatibility">Focus and compatibility</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Graph-local shortcuts need a focused K-Plex surface. You can always start with <strong>Ctrl/Cmd+Shift+G</strong> for graph focus or <strong>Ctrl/Cmd+Shift+E</strong> for the associated editor. Choose whether to allow unmodified <strong>character shortcuts</strong> and whether arrows <strong>move across section boundaries</strong>. The editor and native modal inputs keep their own keyboard interaction.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Existing customized shortcuts, explicitly disabled bindings and published-command choices survive plugin updates. Importing graph settings from ExcaliBrain does <strong>not</strong> import its commands or hotkeys. A new default that clashes with your preserved choice can remain unbound until you choose it explicitly.</p>
+<blockquote xmlns="http://www.w3.org/1999/xhtml" data-callout="important">
+<p>Local and global are different
+A graph-local shortcut is scoped to K-Plex; Obsidian's <strong>Settings → Hotkeys</strong> applies to published commands. Turning off command publication does not remove the local action. Some actions require a selected node or live canvas and will be unavailable without it.</p>
+</blockquote>
+<p xmlns="http://www.w3.org/1999/xhtml">See <a href="?node=40b96778-bdf7-49ad-a3f1-ad3f9b69b88c" rel="noopener noreferrer">Keyboard shortcuts reference</a> for examples and <a href="?node=308bc4df-6b91-46ad-9c0f-d899003e0d7b" rel="noopener noreferrer">K-Plex command palette</a> for using the catalog without memorizing keys.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-local-shortcuts-and-obsidian-command-publication" data-publication-fragment="h-local-shortcuts-and-obsidian-command-publication">Local shortcuts and Obsidian command publication</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">The two settings are deliberately independent:</p>
+<table xmlns="http://www.w3.org/1999/xhtml">
+<thead>
+<tr>
+<th>Want to…</th>
+<th>Configure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use a key only while K-Plex owns keyboard focus</td>
+<td>A <strong>local shortcut</strong> for an action.</td>
+</tr>
+<tr>
+<td>Make an action appear in Obsidian's regular Command Palette</td>
+<td><strong>Publish as an Obsidian command</strong> for that action.</td>
+</tr>
+<tr>
+<td>Trigger a published command from anywhere Obsidian permits</td>
+<td>Assign a <strong>global hotkey</strong> under Obsidian's own <strong>Settings → Hotkeys</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p xmlns="http://www.w3.org/1999/xhtml">Removing a local key should <strong>not</strong> silently unpublish the command, and unpublishing should <strong>not</strong> erase a local key assignment. Review the separate warnings when an action overlaps an Obsidian global hotkey.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-modifier-click-the-toolbar" data-publication-fragment="h-modifier-click-the-toolbar">Modifier-click the toolbar</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Hover <strong>New canvas tab</strong> or <strong>Settings menu</strong> for the available click shortcuts on your device. For New canvas, <strong>Ctrl/Cmd-click</strong> opens a new tab in the same group; <strong>Ctrl/Cmd+Alt/Option-click</strong> opens a new tab group; <strong>Alt/Option-click</strong> opens a sidebar canvas; <strong>Ctrl/Cmd+Alt/Option+Shift-click</strong> opens a desktop popout. An ordinary click keeps the default new-group behavior. Settings opens plugin settings with <strong>Ctrl/Cmd-click</strong>, or toggles area settings with <strong>Alt/Option-click</strong>.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">The action catalog also includes <strong>Add relationship</strong> (All), <strong>Add previous</strong> and <strong>Add next</strong>. Assign local keys or publish Obsidian commands using the same controls as other actions.</p>

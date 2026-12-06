@@ -1,0 +1,58 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-node-styles-from-help-tags" data-publication-fragment="h-node-styles-from-help-tags">Node styles from help tags</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">Tell a task, concept or caution apart before opening it. Use note types or tags to give those kinds of notes a consistent visual identity.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><img src="./assets/d8f875ef6137162c6877b4605e59b1db47410c9cb628426aa5d888cd41877a2a.png" alt="" loading="lazy" decoding="async" /></p>
+<p xmlns="http://www.w3.org/1999/xhtml"><em>Desktop: the shared #Guide style includes Node details for optional document properties. Add fields deliberately; the editor does not populate existing notes automatically.</em></p>
+<table xmlns="http://www.w3.org/1999/xhtml">
+<thead>
+<tr>
+<th>Style tag</th>
+<th>Meaning in the help</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#kplex-help/home</code></td>
+<td>Main entrance</td>
+</tr>
+<tr>
+<td><code>#kplex-help/section</code></td>
+<td>Reference section hub</td>
+</tr>
+<tr>
+<td><code>#kplex-help/path</code></td>
+<td>Curated, task-based discovery route</td>
+</tr>
+<tr>
+<td><code>#kplex-help/concept</code></td>
+<td>Explanation of a concept</td>
+</tr>
+<tr>
+<td><code>#kplex-help/how-to</code></td>
+<td>Step-by-step action</td>
+</tr>
+<tr>
+<td><code>#kplex-help/reference</code></td>
+<td>Detailed reference</td>
+</tr>
+<tr>
+<td><code>#kplex-help/caution</code></td>
+<td>Important boundary or risk</td>
+</tr>
+<tr>
+<td><code>#kplex-help/example</code></td>
+<td>Use case or demonstration</td>
+</tr>
+<tr>
+<td><code>#kplex-help/about</code></td>
+<td>About the project and its community</td>
+</tr>
+</tbody>
+</table>
+<p xmlns="http://www.w3.org/1999/xhtml">Topic tags (such as <code>#kplex/indexing</code> or <code>#kplex/navigation</code>) add a second way to browse and filter notes. A topic tag is not the same as the visual style tag.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex uses one shared style per tag, displayed with its # prefix. The configured <strong>Node style property</strong> (default: <code>Note type</code>) selects the tag style that has priority for that note. Existing note-type and tag styles migrate into the shared definitions; the same tag can still classify other notes normally.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Try it:</strong> Visit <a href="?node=a755989b-f869-42f1-b125-c5a491105208" rel="noopener noreferrer">Choose a topic</a> and compare the look of a path, section, concept and how-to note. Then inspect <strong>Settings → K-Plex → Visual styling → Node styling → Node styles</strong>.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-give-a-note-a-type-and-useful-details" data-publication-fragment="h-give-a-note-a-type-and-useful-details">Give a note a type and useful details</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Use a Markdown node's <strong>Set note type</strong> action to choose a valid tag/type. K-Plex updates the configured document property and matching YAML tag together. Review whether to keep the old type as an ordinary tag when replacing it; Clear removes the selected type deliberately.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">In the shared style editor, define up to <strong>16 ordered document properties</strong> to show below the name. Enable the useful rows and inspect the preview for your selected note. Property text has its own global font size. These definitions describe what to display; they do not silently add data to existing notes.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Use <strong>Show property label</strong> to display a field name or a custom label beside its value. An icon or emoji can make the field easier to scan. When width is tight, labels shorten first to leave more room for values. <strong>Common properties</strong> lets you choose which fields to offer while creating a related note independently of their visibility on the canvas.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Add missing properties</strong> previews a single eligible note's absent fields before writing them. <strong>Review note types</strong> finds invalid types, missing matching tags and missing configured properties for explicit review. Existing values, including empty, false or null values, are kept. A Markdown node can also open Obsidian's native <strong>File properties</strong> sidebar.</p>

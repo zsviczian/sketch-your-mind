@@ -1,0 +1,205 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-k-plex-0-1-0-release-notes" data-publication-fragment="h-k-plex-0-1-0-release-notes">K-Plex 0.1.0 — release notes</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">Checking what changed in this version? Read the published notes below, or follow the guide links for current instructions.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Published:</strong> 2026-10-07 · <a href="https://github.com/zsviczian/kplex/releases/tag/0.1.0" rel="noopener noreferrer">Original GitHub release</a></p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-explore-these-changes-in-k-plex-help" data-publication-fragment="h-explore-these-changes-in-k-plex-help">Explore these changes in K-Plex Help</h2>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li><a href="?node=2e81cc79-3a16-4660-8662-2676b85df17f" rel="noopener noreferrer">Navigate and explore</a></li>
+<li><a href="?node=6d3c3baf-ab96-467b-8194-c20974ad3c24" rel="noopener noreferrer">Build and edit</a></li>
+<li><a href="?node=a0f72cbd-c178-4165-8b4d-1f3eec146d16" rel="noopener noreferrer">Graph Lenses</a></li>
+<li><a href="?node=6f7bec4c-5c0d-4da7-8a79-3d2f722ecdfa" rel="noopener noreferrer">Understanding index status</a></li>
+</ul>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-original-published-release-notes" data-publication-fragment="h-original-published-release-notes">Original published release notes</h2>
+<blockquote xmlns="http://www.w3.org/1999/xhtml" data-callout="note">
+<p>Historical record
+The text below comes from the published GitHub release, not a retrospective reconstruction. Follow the links above to the living Help pages, which may describe newer behavior.</p>
+</blockquote>
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-k-plex-0-1-0" data-publication-fragment="h-k-plex-0-1-0">K-Plex 0.1.0</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex 0.1.0 is a major usability, navigation, editing, and performance release.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">The biggest change is that K-Plex no longer needs to finish processing your entire vault before it becomes useful. Search, navigation, local graphs, and relationship editing are prioritized, while broader indexing continues cooperatively in the background.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">This release also adds a much richer center editor, new search and layout tools, improved drag-and-drop workflows, multilingual UI, and stronger ExcaliBrain migration support.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-faster-startup-and-more-responsive-indexing" data-publication-fragment="h-faster-startup-and-more-responsive-indexing">🚀 Faster startup and more responsive indexing</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex now prioritizes what you are working with instead of treating full-vault indexing as a prerequisite.</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li><strong>On-demand indexing is now the default.</strong> K-Plex prepares the current Plex and the information needed for your immediate actions first.</li>
+<li><strong>Eager indexing remains available</strong> if you prefer K-Plex to process the full vault in the background.</li>
+<li>Search becomes available very early during startup, before complete indexing.</li>
+<li>Cached graphs can be displayed and used while background verification continues.</li>
+<li>Navigation, creating notes, editing relationships, and visible graph updates take priority over background work.</li>
+<li>Local graphs remain stable while additional relationships and counts are discovered instead of being replaced by incomplete intermediate results.</li>
+<li>High-degree URL nodes are significantly more responsive during indexing.</li>
+<li>Web-link discovery now has its own persisted cache and can restore independently.</li>
+<li>Changing ontology, inference, filters, styling, or other presentation settings no longer unnecessarily invalidates the underlying source index.</li>
+<li>Indexing progress now reports more meaningful phases and counts.</li>
+<li>Index progress and compatible cached data survive restarts more reliably.</li>
+<li>Creating or changing a note no longer causes unnecessary full-vault rebuilds.</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">A new <strong>Settings → Indexing config</strong> section provides:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li><strong>Indexing mode:</strong> On-demand or Eager</li>
+<li><strong>Background indexing speed:</strong> Responsive, Balanced, or Faster</li>
+<li><strong>Purge index cache</strong>, including an estimate of the current cache size</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">The default configuration is <strong>On-demand + Responsive</strong>.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">While K-Plex is still discovering information, some global counts and relationships may fill in progressively. The index indicator shows the current state.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-a-much-richer-center" data-publication-fragment="h-a-much-richer-center">✏️ A much richer center</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">The center of the Plex can now become a working editor instead of only representing the current note.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">For Markdown and Excalidraw notes you can switch between the compact node and an <strong>embedded Obsidian editor</strong> without leaving K-Plex.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">The embedded center now supports:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>Markdown reading and editing</li>
+<li>Excalidraw drawings, including Markdown/drawing switching and zoom-to-fit</li>
+<li>Canvas files</li>
+<li>Images with contain-fit display</li>
+<li>Websites</li>
+<li>Video-aware web layouts</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">The surrounding Plex automatically makes room for the editor, including when it is resized or expanded.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Links opened from embedded content continue to work with K-Plex navigation and Obsidian's normal tab/pane behavior.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-better-search" data-publication-fragment="h-better-search">🔎 Better search</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex now has two clearly separated search experiences.</p>
+<h3 xmlns="http://www.w3.org/1999/xhtml" id="h-vault-search-f4" data-publication-fragment="h-vault-search-f4">Vault search — <code>F4</code></h3>
+<p xmlns="http://www.w3.org/1999/xhtml">Vault search works across the vault, not just the currently indexed Plex.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">It can find:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>Markdown notes</li>
+<li>Attachments, including orphan files</li>
+<li>Canvas files</li>
+<li>URLs</li>
+<li>URL aliases</li>
+</ul>
+<h3 xmlns="http://www.w3.org/1999/xhtml" id="h-find-in-plex-ctrl-cmd-f" data-publication-fragment="h-find-in-plex-ctrl-cmd-f">Find in Plex — <code>Ctrl/Cmd+F</code></h3>
+<p xmlns="http://www.w3.org/1999/xhtml">Find in Plex searches only the graph currently on screen.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">It can:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>Find displayed note names and ontology labels</li>
+<li>Optionally include file paths</li>
+<li>Reveal matches hidden inside scrollable areas</li>
+<li>Move between matches with Enter / Shift+Enter</li>
+<li>Temporarily <strong>filter matching notes and reflow the Plex</strong> around the center</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">Vault search and Find in Plex are independent, so finding something locally no longer changes your main navigation search.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-faster-relationship-workflows" data-publication-fragment="h-faster-relationship-workflows">🔗 Faster relationship workflows</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Creating and changing relationships now requires fewer modal steps.</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>Drag a <strong>relationship gate onto a Past node or pinned note</strong> to create that relationship directly.</li>
+<li>Drag a node body onto history or a pinned note to choose the relationship type.</li>
+<li>Drag files from Obsidian's File Explorer onto K-Plex:
+<ul>
+<li>drop on the center to navigate there</li>
+<li>drop on a relationship area to create a relationship</li>
+</ul>
+</li>
+<li>Eligible drop targets highlight while dragging.</li>
+<li>Relationship edits remain available while indexing continues.</li>
+<li>Unlinking works immediately even while cached/source data is being reconciled.</li>
+<li>Ordinary visible nodes now receive more accurate directional relationship counts.</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">The Add Link / Add Child dialog is also <strong>draggable on desktop</strong>.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-improved-navigation" data-publication-fragment="h-improved-navigation">🧭 Improved navigation</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Several smaller changes make K-Plex fit better into an Obsidian workspace.</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>Drag a Markdown note from File Explorer onto K-Plex to make it the center.</li>
+<li>Node context menus now include an <strong>Open</strong> submenu for:
+<ul>
+<li>an existing tab</li>
+<li>a new tab</li>
+<li>an adjacent pane</li>
+<li>a pop-out window where available</li>
+</ul>
+</li>
+<li>Recent-tab synchronization now correctly remembers inactive tabs inside tab groups.</li>
+<li>URL nodes respect Obsidian's Web Viewer/browser preference.</li>
+<li>URL nodes can be opened with <strong>double-tap on touch devices</strong>.</li>
+<li>A new <strong>About vault</strong> view provides useful vault and indexing information.</li>
+</ul>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-more-control-over-the-plex-layout" data-publication-fragment="h-more-control-over-the-plex-layout">🎛️ More control over the Plex layout</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Layout can now be adjusted directly from the Plex.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">New controls include:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>Horizontal density</li>
+<li>Vertical density</li>
+<li>1–3 parent columns</li>
+<li>Child columns</li>
+<li>Base font size</li>
+<li>Maximum node width</li>
+<li>Label wrapping</li>
+<li>More flexible long and two-line labels</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">Relationship areas can be resized directly by dragging their boundaries. <strong>Area settings</strong> can expose resize handles for all areas, including empty ones.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Filters and lenses can also be repositioned, and the Plex Find filter can temporarily hide non-matching nodes and reflow the graph.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Numerous spacing, wrapping, clipping, toolbar, theme contrast, thumbnail, Canvas zoom, and resize behaviors have also been refined.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-k-plex-now-speaks-more-languages" data-publication-fragment="h-k-plex-now-speaks-more-languages">🌍 K-Plex now speaks more languages</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex now includes complete UI translations for:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>German</li>
+<li>French</li>
+<li>Spanish</li>
+<li>Dutch</li>
+<li>Japanese</li>
+<li>Traditional Chinese</li>
+<li>Russian</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">English remains the fallback for unsupported locales.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-improved-excalibrain-migration" data-publication-fragment="h-improved-excalibrain-migration">🧠 Improved ExcaliBrain migration</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">The remaining ExcaliBrain compatibility path has been cleaned up and focused on what is useful when moving to K-Plex.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Import now preserves:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>Ontology configuration</li>
+<li>Node styles</li>
+<li>Tag-based node styles</li>
+<li>Relationship/link styles</li>
+<li>Relevant graph styling</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml">Imported styles are also visible and editable in K-Plex's style managers.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex-specific UI, navigation, editor, indexing, and other local preferences remain under K-Plex's control rather than being overwritten by ExcaliBrain settings.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex now consistently uses K-Plex naming and canonical K-Plex command IDs. If you previously assigned hotkeys to legacy ExcaliBrain command IDs, review your Obsidian hotkey settings after upgrading.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-fixes-and-polish" data-publication-fragment="h-fixes-and-polish">🛠️ Fixes and polish</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">0.1.0 also includes many smaller corrections, including:</p>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>More stable graphs while background indexing progresses</li>
+<li>Correct restoration of visible node styling, including Excalidraw styling</li>
+<li>Reduced flicker and repeated updates around heavily referenced URLs</li>
+<li>Better index-status behavior on narrow layouts</li>
+<li>More reliable cache restoration and recovery</li>
+<li>Improved imported ExcaliBrain style handling</li>
+<li>More consistent touch interactions</li>
+<li>Improved image thumbnails and previews</li>
+<li>Better Canvas resize and zoom behavior</li>
+<li>Improved toolbar wrapping and theme contrast</li>
+<li>More reliable live relationship counts and filtering</li>
+<li>Numerous mobile, tablet, Sidecar, pop-out, and desktop layout fixes</li>
+</ul>
+<hr xmlns="http://www.w3.org/1999/xhtml" />
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Full Changelog:</strong> https://github.com/zsviczian/kplex/compare/0.0.5...0.1.0</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-what-s-changed" data-publication-fragment="h-what-s-changed">What's Changed</h2>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>feat: refactor - establish portable graph core and refactor guardrails through C14 by @zsviczian in https://github.com/zsviczian/kplex/pull/38</li>
+<li>fix: imported ExcaliBrain styles and add migration regression coverage by @zsviczian in https://github.com/zsviczian/kplex/pull/39</li>
+<li>feat(i18n): extract user-facing strings to English catalog by @zsviczian in https://github.com/zsviczian/kplex/pull/40</li>
+<li>feat(ui): draggable desktop dialog shell for related-note modal by @zsviczian in https://github.com/zsviczian/kplex/pull/41</li>
+<li>feat(i18n): bundle German, French, Spanish, Dutch, Japanese, Traditional Chinese and Russian translations by @zsviczian in https://github.com/zsviczian/kplex/pull/42</li>
+<li>feat: Open K-Plex on a note dropped from File Explorer by @zsviczian in https://github.com/zsviczian/kplex/pull/43</li>
+<li>feat: Add file opening submenu to Plex node context menus by @zsviczian in https://github.com/zsviczian/kplex/pull/44</li>
+<li>feat: Show a useful graph and search results sooner during startup by @zsviczian in https://github.com/zsviczian/kplex/pull/45</li>
+<li>feat: Show live indexing progress from the status indicator by @zsviczian in https://github.com/zsviczian/kplex/pull/46</li>
+<li>fix: Open URL nodes correctly and support touch double-tap by @zsviczian in https://github.com/zsviczian/kplex/pull/47</li>
+<li>feat: improve indexing status feedback and persist startup notice dismissal by @zsviczian in https://github.com/zsviczian/kplex/pull/48</li>
+<li>feat: resize Plex relationship areas directly by @zsviczian in https://github.com/zsviczian/kplex/pull/49</li>
+<li>feat: add an embedded central editor with Excalidraw support by @zsviczian in https://github.com/zsviczian/kplex/pull/52</li>
+<li>fix: avoid full vault rebuilds when creating notes by @zsviczian in https://github.com/zsviczian/kplex/pull/53</li>
+<li>fix: preserve recent tab history within tab groups by @zsviczian in https://github.com/zsviczian/kplex/pull/55</li>
+<li>feat: complete K-Plex naming and ExcaliBrain graph import by @zsviczian in https://github.com/zsviczian/kplex/pull/58</li>
+<li>fix: preserve large-vault index progress across restarts by @zsviczian in https://github.com/zsviczian/kplex/pull/57</li>
+<li>Make indexing independent of ontology and settings by @zsviczian in https://github.com/zsviczian/kplex/pull/72</li>
+<li>Improve search, embedded editors and relationship workflows by @zsviczian in https://github.com/zsviczian/kplex/pull/74</li>
+<li>Keep search and graph editing available during indexing by @zsviczian in https://github.com/zsviczian/kplex/pull/75</li>
+<li>Improve Plex layout controls and relationship interactions by @zsviczian in https://github.com/zsviczian/kplex/pull/76</li>
+<li>Keep local graphs responsive during indexing by @zsviczian in https://github.com/zsviczian/kplex/pull/78</li>
+</ul>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-new-contributors" data-publication-fragment="h-new-contributors">New Contributors</h2>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>@zsviczian made their first contribution in https://github.com/zsviczian/kplex/pull/38</li>
+</ul>
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Full Changelog</strong>: https://github.com/zsviczian/kplex/compare/0.0.5...0.1.0</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-previous-and-next" data-publication-fragment="h-previous-and-next">Previous and next</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">← <a href="?node=7e54a4d2-cf2f-47c0-893d-1ebb15e22792" rel="noopener noreferrer">Previous release</a> · <a href="?node=2feae86a-8fee-4f7f-ab55-dc3daf9a107c" rel="noopener noreferrer">All releases</a> · <a href="?node=7021b5e3-7882-4343-b985-cbd518b21fd1" rel="noopener noreferrer">Next release →</a></p>

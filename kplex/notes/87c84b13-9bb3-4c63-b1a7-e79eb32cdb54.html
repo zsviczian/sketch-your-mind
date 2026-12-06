@@ -1,0 +1,67 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-ontology-and-relationship-fields" data-publication-fragment="h-ontology-and-relationship-fields">Ontology and relationship fields</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">Want the map to use words that make sense for your work, such as Guide, Example or Risk? Assign your property names to relationship roles so their position explains what they mean.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><img src="./assets/92f0ebef543cf63cc63024ca44455467f3b100328afe2380b34e8e20ae0a7f28.png" alt="" loading="lazy" decoding="async" /></p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-example-from-this-vault" data-publication-fragment="h-example-from-this-vault">Example from this vault</h2>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>Related:
+  - "[[01 Core concepts/Relationship roles]]"
+Watch out:
+  - "[[01 Core concepts/What K-Plex is not]]"
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">In this help vault, <code>Related</code> maps to <strong>Friend</strong> (left) and <code>Watch out</code> maps to <strong>Challenger</strong> (right). These are deliberate, editable examples of meaningful property names.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex supports YAML/frontmatter properties and compatible Dataview-style inline fields <strong>without needing the Dataview plugin</strong>. You can configure Parent, Child, Friend, Challenger, Previous, Next, Hidden and excluded metadata fields in K-Plex's Ontology settings. Property assignment is also available from context menus and the Command Palette.</p>
+<blockquote xmlns="http://www.w3.org/1999/xhtml" data-callout="note">
+<p>An ontology role is not a guarantee about every link
+Ordinary Markdown links, folders, tags, URLs and other sources can also contribute to the graph. K-Plex resolves them using source evidence and precedence, rather than treating every mention as an explicit ontology relationship.</p>
+</blockquote>
+<p xmlns="http://www.w3.org/1999/xhtml">Continue with <a href="?node=c992d15a-5b38-40c7-bc43-9cd1255d4570" rel="noopener noreferrer">Relationship sources and inference</a> or follow <a href="?node=b92e50cd-382c-4df5-9ac4-be0bb99e5b7c" rel="noopener noreferrer">Model and edit relationships</a>.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><img src="./assets/c1c6f954d21805eddda7a6b1ef10df8261a5a23df22bf886e5937527f181e401.png" alt="" loading="lazy" decoding="async" /></p>
+<p xmlns="http://www.w3.org/1999/xhtml"><em>The live manager finds the Guide/Explains pair by either property name.</em></p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-pairs-describe-the-two-ends-of-one-relationship" data-publication-fragment="h-pairs-describe-the-two-ends-of-one-relationship">Pairs describe the two ends of one relationship</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">This help vault uses these pairs:</p>
+<table xmlns="http://www.w3.org/1999/xhtml">
+<thead>
+<tr>
+<th>Pair</th>
+<th>From the first field's note</th>
+<th>From the other endpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guide / Explains</td>
+<td>Guide points up to the guide</td>
+<td>Explains names the guide’s connection to its topic</td>
+</tr>
+<tr>
+<td>Parent / Child</td>
+<td>Parent points up to the broader note</td>
+<td>Child names the parent’s connection to its detail</td>
+</tr>
+<tr>
+<td>Previous / Next</td>
+<td>Previous points to the preceding step</td>
+<td>Next names the forward connection from that step</td>
+</tr>
+<tr>
+<td>earlier / later</td>
+<td>earlier points to the nearest earlier journal entry</td>
+<td>later points forward through the daily-note chain</td>
+</tr>
+<tr>
+<td>earlier / later</td>
+<td>earlier points to the nearest earlier journal entry</td>
+<td>later points forward through the daily-note chain</td>
+</tr>
+</tbody>
+</table>
+<p xmlns="http://www.w3.org/1999/xhtml">The <code>/</code> belongs in <strong>K-Plex Settings</strong>, not in your Markdown property name. Keep using ordinary <code>Guide</code>, <code>Explains</code>, <code>Parent</code>, <code>Child</code>, <code>Previous</code> or <code>Next</code> properties in the notes.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">For example, a topic can declare its Guide/Explains relationship once:</p>
+<pre xmlns="http://www.w3.org/1999/xhtml"><code>Guide:
+  - "[[00 Start Here/K-Plex Help]]"
+</code></pre>
+<p xmlns="http://www.w3.org/1999/xhtml">From the topic you follow <strong>Guide</strong> to the help home. From the help home the inverse connection can be captioned <strong>Explains</strong>. You do not need to add a mirrored property to the other note. The ordinary properties in your notes remain unchanged.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">To inspect a real pair, open <strong>Settings → K-Plex → Ontology → Manage ontology</strong>, search for <strong>Guide</strong>, and open the row. <strong>Pair with</strong> shows <strong>Explains</strong>. Alternatively, a role field in Settings can contain <code>Guide/Explains</code> once. Prefer the structured editor when learning the syntax; it validates roles and partner choices.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Read <a href="?node=c06d9664-3c54-4b94-8552-bae79fee73d5" rel="noopener noreferrer">Manage and clean up ontology</a> to find documents using either physical field. Changing a displayed inverse caption does not rename properties across your vault.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-date-properties-are-a-special-case" data-publication-fragment="h-date-properties-are-a-special-case">Date properties are a special case</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">An Obsidian Date value that resolves to a Daily Note has a configurable <strong>Default Date role</strong> (initially Parent). A configured named field mapping—even <strong>Hidden</strong>—overrides that fallback. Unlike a wikilink property, a Date scalar is edited in Obsidian’s property editor. Read <a href="?node=163a03fa-7316-4c97-9ec5-e49b5878021c" rel="noopener noreferrer">Date properties and daily notes</a>.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">The Friend field <strong>released on</strong> connects each release note to its actual daily note. It uses an explicit wikilink, not a Date value. Follow <a href="?node=e6ab27a2-f24f-4f55-8de7-f8ee73e6227a" rel="noopener noreferrer">Release days</a> to compare the day chain with the release-version sequence.</p>
