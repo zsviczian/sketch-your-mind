@@ -1,4 +1,4 @@
 K-Plex Web 0.0.4 (pack 0.4.6)
 Copyright K-Plex contributors. Distributed under AGPL-3.0-only.
-Corresponding source: https://github.com/zsviczian/kplex/tree/a97975d112c232eeba3638bb18bcff6b506b236e
+Corresponding source: https://github.com/zsviczian/kplex/tree/a8f7d720e069c81fa69bf2385022978c883857a6
 Use the source for the exact release that supplied this runtime. When redistributing a custom build, make its exact corresponding source available.
