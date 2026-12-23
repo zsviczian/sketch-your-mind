@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172b28">
+<title>Szókincsvadász</title>
+<style>
+:root{color-scheme:light;--bg:#f4efe5;--paper:#fffdf6;--ink:#172b28;--muted:#66736b;--green:#204d43;--accent:#d9eea2;--line:#d9d9cc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;min-height:100dvh;display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:530px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));gap:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:clamp(21px,5vw,25px);font-weight:820;letter-spacing:-.06em;display:flex;align-items:center;gap:9px}
+.mark{width:33px;height:33px;border-radius:10px;background:var(--green);display:grid;place-items:center;color:var(--accent);font-family:Georgia,serif;font-weight:bold;font-style:italic;font-size:23px}
+.restart{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:23px;cursor:pointer}
+.progress{display:grid;gap:10px}
+.progress-line{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-weight:650;letter-spacing:.045em}
+.track{height:5px;border-radius:99px;background:#dedfd1;overflow:hidden}
+.fill{height:100%;width:0%;border-radius:99px;background:var(--green);transition:width .3s ease}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:290px}
+.card{background:var(--paper);border:1px solid #e3e1d3;box-shadow:0 12px 32px #1c38200a,0 3px 8px #1c382008;border-radius:32px;min-height:clamp(285px,48vh,480px);padding:26px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:10px;border:1px solid #eae8dc;border-radius:25px;z-index:-1;pointer-events:none}
+.card-state{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:20px;min-height:13px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,10.5vw,64px);line-height:1.04;letter-spacing:-.055em;font-weight:600;margin:0;max-width:100%;overflow-wrap:anywhere}
+.divider{width:38px;height:2px;background:#a5b88a;border-radius:9px;margin:25px 0 20px}
+.definition{font-size:clamp(16px,4.35vw,21px);line-height:1.48;max-width:330px;margin:0;min-height:4.5em;color:var(--muted);display:grid;place-items:center}
+.definition.revealed{color:var(--ink);animation:appear .24s ease}
+.card.arrive h1{animation:appear .24s ease}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.controls{display:grid;gap:12px}
+button{font:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.action{min-height:62px;border-radius:19px;border:0;font-size:18px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .12s,background .15s}
+.action:active,.restart:active{transform:scale(.98)}
+.reveal{background:var(--accent);color:var(--ink);border:1px solid #c5db8a}
+.reveal:disabled{background:#e8e7dc;color:#92988b;border-color:#e0e0d4;cursor:default}
+.next{background:var(--green);color:white;box-shadow:0 4px 12px #204d4322}
+.arrow{font-size:24px;line-height:1;font-weight:500}
+button:focus-visible{outline:3px solid #987423;outline-offset:3px}
+footer{text-align:center;font-size:12px;color:var(--muted);line-height:1.4}
+footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(min-width:650px){body{background:radial-gradient(ellipse at 50% 30%,#fdfbf4 0%,var(--bg) 62%)}.app{padding-top:32px;padding-bottom:24px;gap:25px}}
+@media(max-height:650px){.app{gap:12px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom))}main{min-height:235px}.card{min-height:245px;padding-block:20px}.card-state{margin-bottom:13px}.divider{margin:16px 0 13px}.action{min-height:54px}.controls{gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true">sz</span> Szókincsvadász</div>
+  <button class="restart" id="restart" title="Újrakeverés" aria-label="Újrakeverés">⟳</button>
+</header>
+<section class="progress" aria-label="Haladás">
+  <div class="progress-line"><span id="status">VÉLETLENSZERŰ SORREND</span><span id="count">0 / 50</span></div>
+  <div class="track" role="progressbar" aria-label="Haladás" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" id="track"><div class="fill" id="fill"></div></div>
+</section>
+<main>
+  <article class="card" id="card" aria-live="polite">
+    <div class="card-state" id="state">Magyar szókincs</div>
+    <h1 id="word">Ismered?</h1>
+    <div class="divider" aria-hidden="true"></div>
+    <p class="definition" id="definition">Ritka és régies magyar szavak. Kitalálod, mit jelentenek?</p>
+  </article>
+</main>
+<div class="controls">
+  <button id="reveal" class="action reveal" disabled>Megfejtés <span aria-hidden="true">⌄</span></button>
+  <button id="next" class="action next"><span id="nextLabel">Kezdés</span><span class="arrow" aria-hidden="true">→</span></button>
+</div>
+<footer><span id="footerText">50 szó · Ismétlés nélkül</span></footer>
+</div>
+<script>
+"use strict";
+// Rövid, saját megfogalmazású meghatározások. A regionális jelentések eltérhetnek.
+// Ellenőrzéshez: https://nagyszotar.nytud.hu/ , https://uesz.nytud.hu/ ,
+// https://www.arcanum.com/hu/online-kiadvanyok/Lexikonok-a-magyar-nyelv-ertelmezo-szotara-1/ ,
+// https://btk.ppke.hu/uploads/articles/42555/file/Ritka_ly-s_jelentese.pdf
+const words = [
+["Ázalag","Régi gyűjtőnév mikroszkopikus, vízben vagy ázalékban élő egysejtűekre."],
+["Cseplesz","Fejletlen, csenevész növény, illetve sűrű, alacsony cserjés."],
+["Csollány","A csalán tájnyelvi neve."],
+["Csörmő","Favágás után visszamaradt apró fahulladék, gally vagy más törmelék."],
+["Eszváta","A kézi szövéshez használt szövőszék tájnyelvi neve."],
+["Fityfiritty","Régies, tréfás szó eleven, fürge gyermekre; gúnyosan jelentéktelen kisemberre is."],
+["Gánica","Hagyományos lisztből készült pépes vagy gombócos étel; vidékek szerint különféle változatai vannak."],
+["Gébics","Rovarokra és kisebb gerincesekre vadászó énekesmadár; zsákmányát gyakran tövisre tűzi."],
+["Gilice","A gerle népies neve."],
+["Górál","Dobál, hajigál; elhány valamit."],
+["Göböly","Hizlalásra tartott szarvasmarha, többnyire ökör."],
+["Himpellér","Megbízhatatlan, semmirekellő, léha ember."],
+["Iramlik","Nagy sebességgel halad, rohan."],
+["Kacagány","Állatbőrből készült, vállra terített régi felsőruha."],
+["Kajla","Ferde, félrehajló, szabálytalan alakú."],
+["Kallantyú","Elfordítható kis retesz, amellyel ajtót vagy ablakot lehet rögzíteni."],
+["Kászmálódik","Régies ige: összekuszálódik; más jelentésben nagy nehezen összeszedi magát."],
+["Kófic","Hitvány, jelentéktelen vagy éretlen alak; gúnyos megnevezés."],
+["Kösöntyű","Régi díszes ékszer, például karperec vagy melltű."],
+["Ködmön","Rövid, rendszerint báránybőrből készült bélelt kabát."],
+["Lajtorja","Létra."],
+["Léhűtő","Dologtalan ember, aki hasznos munka helyett tétlenkedik."],
+["Lőcs","A szekér oldalát alátámasztó, a tengelyvéghez támaszkodó görbe faalkatrész."],
+["Macskaméz","Egykor a macskamenta, illetve más illatos növények neve; régebben a mézgát is jelölte."],
+["Málé","Kukoricalisztből készült hagyományos étel vagy sütemény; átvitt értelemben ügyefogyott ember."],
+["Mony","Régies szó a tojásra; más régi jelentésében a herére is használták."],
+["Nyüves","Nyüvekkel, azaz légylárvákkal fertőzött."],
+["Ösztöke","Hosszú nyelű, hegyes eszköz a jószág terelésére vagy nógatására."],
+["Pákász","Régi mocsárvidékeken halászatból, madárfogásból és gyűjtögetésből élő ember."],
+["Pecér","Eredetileg vadászkutyákat gondozó ember; később gyepmestert is jelentett."],
+["Pesztonka","Kisgyermek gondozására felfogadott leány vagy asszony."],
+["Pityóka","A burgonya erdélyi, székelyföldi neve."],
+["Pörge","Felfelé hajló, felkunkorodó; például egy kalap karimája."],
+["Sulyok","Nyeles, nehéz faeszköz, amelyet például ruhák mosásakor ütögetésre használtak."],
+["Sőre","Hizlalásra fogott vagy már felhizlalt ökör."],
+["Szöszmötöl","Lassan, aprólékosan bíbelődik valamivel."],
+["Tőzsér","Egykor nagybani marhakereskedelemmel foglalkozó ember."],
+["Vartyog","A béka hangján brekeg; átvitt értelemben fecseg, érthetetlenül beszél."],
+["Bürü","Keskeny gyaloghíd, gyakran egyetlen palló a patak vagy árok fölött."],
+["Leppentő","Kis átjáró vagy lengőajtó, például állatok számára kialakítva."],
+["Péce","Határt jelölő karó vagy cövek."],
+["Pacuha","Rendetlen, hanyag öltözékű, ápolatlan."],
+["Garaboly","Vesszőből font, füles kis kosár."],
+["Sulyom","Vízben élő növény, amelynek tüskés termése ehető."],
+["Semlyék","Mélyen fekvő, vizenyős terület, rét vagy legelő."],
+["Toklyó","Már nem bárány, de még fiatal, általában egy-két éves juh."],
+["Cundra","Durva posztóból készült régi felsőruha."],
+["Csupor","Kis, többnyire agyagból készült edény vagy bögre."],
+["Násfa","Régi, függőként viselt díszes ékszer."],
+["Guzsaly","A kézi fonás eszköze, amelyre a fonásra előkészített rostanyagot erősítik."]
+];
+const $ = id => document.getElementById(id);
+const word = $("word"), definition = $("definition"), card = $("card"), state = $("state"),
+      next = $("next"), reveal = $("reveal"), count = $("count"), track = $("track"),
+      fill = $("fill"), status = $("status"), nextLabel = $("nextLabel");
+let deck = [], index = -1, shown = false;
+function shuffle(list){
+  const copy = [...list];
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+function progress(n){
+  count.textContent=n+" / "+deck.length;
+  track.setAttribute("aria-valuemax",deck.length);
+  track.setAttribute("aria-valuenow",n);
+  fill.style.width=(100*n/deck.length)+"%";
+}
+function reset(){
+  const previous = deck[index]?.[0];
+  deck=shuffle(words);
+  if(deck[0][0]===previous && deck.length>1) [deck[0],deck[1]]=[deck[1],deck[0]];
+  index=-1;shown=false;
+  state.textContent="Magyar szókincs";
+  word.textContent="Ismered?";
+  definition.textContent="Ritka és régies magyar szavak. Kitalálod, mit jelentenek?";
+  definition.classList.remove("revealed");
+  reveal.disabled=true;
+  reveal.innerHTML="Megfejtés <span aria-hidden='true'>⌄</span>";
+  nextLabel.textContent="Kezdés";status.textContent="VÉLETLENSZERŰ SORREND";
+  $("footerText").textContent=deck.length+" szó · Ismétlés nélkül";
+  progress(0);
+}
+function advance(){
+  if(index>=deck.length){reset();index=-1}
+  index++;shown=false;
+  if(index===deck.length){
+    progress(deck.length);state.textContent="Kör vége";word.textContent="Szép munka!";
+    definition.textContent="Végigértél mind az "+deck.length+" szón. Új sorrendben ismételheted őket.";
+    definition.classList.remove("revealed");
+    reveal.disabled=true;nextLabel.textContent="Új kör";status.textContent="BEFEJEZVE";
+    return;
+  }
+  const [w]=deck[index];word.textContent=w;
+  state.textContent="Mi a jelentése?";
+  definition.textContent="Gondold át, mielőtt megnézed a megfejtést.";
+  definition.classList.remove("revealed");
+  reveal.disabled=false;
+  reveal.innerHTML="Megfejtés <span aria-hidden='true'>⌄</span>";
+  nextLabel.textContent=index===deck.length-1?"Befejezés":"Következő szó";
+  status.textContent="HALADÁS";progress(index+1);
+  card.classList.remove("arrive"); void card.offsetWidth;card.classList.add("arrive");
+}
+function show(){
+  if(index<0||index>=deck.length||shown)return;
+  shown=true;
+  state.textContent="A jelentése";
+  definition.textContent=deck[index][1];
+  definition.classList.add("revealed");
+  reveal.textContent="Megfejtés megjelenítve ✓";
+  reveal.disabled=true;
+}
+next.addEventListener("click",advance);
+reveal.addEventListener("click",show);
+$("restart").addEventListener("click",()=>{reset();advance()});
+document.addEventListener("keydown",event=>{
+  if(event.target instanceof HTMLButtonElement)return;
+  if(event.key==="ArrowRight"){event.preventDefault();advance()}
+  if(event.code==="Space"){event.preventDefault();show()}
+});
+reset();
+</script>
+</body>
+</html>
