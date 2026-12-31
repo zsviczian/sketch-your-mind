@@ -1,0 +1,71 @@
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-k-plex-0-5-2-make-indexing-faster-and-more-dependable" data-publication-fragment="h-k-plex-0-5-2-make-indexing-faster-and-more-dependable">K-Plex 0.5.2 — Make indexing faster and more dependable</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex 0.5.2 improves startup and saved graph recovery, keeps graph information current as indexing catches up, and adds relationship authoring and display improvements.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Published December 26, 2026.</p>
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-ui-tweaks" data-publication-fragment="h-ui-tweaks">UI tweaks</h1>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-add-relationship" data-publication-fragment="h-add-relationship">Add Relationship</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">This update includes a few UI tweaks, especially concerning the Add Relationship experience allowing you to control the level of detail you want to add when creating a new node.</p>
+<p xmlns="http://www.w3.org/1999/xhtml"><strong>Simple:</strong>
+<img src="./assets/227a304397b58836ff58e45b1d5b1b6e23d9df0d12cdd95b6b25215e9ad519d2.png" alt="" loading="lazy" decoding="async" />
+<strong>Expanded:</strong>
+<img src="./assets/d7004e2b793da2c6e8e6779c9cbe8bc6a694e020dbc3d40a87535d0ee8441283.png" alt="" loading="lazy" decoding="async" />
+<strong>Full:</strong>
+<img src="./assets/665200a57314c6e52d007026b2c6fd860db78e6d00ceddd16d4c3a41604feb37.png" alt="" loading="lazy" decoding="async" /></p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-media-thumbnails" data-publication-fragment="h-media-thumbnails">Media thumbnails</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">Node styles can configure the size of preview icons for images and other media, giving you control over how much space those previews take on the canvas.</p>
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-performance" data-publication-fragment="h-performance">Performance</h1>
+<p xmlns="http://www.w3.org/1999/xhtml">The biggest changes in 0.5.2 concerns performance.</p>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-faster-startup-steadier-graphs-and-less-indexing-work" data-publication-fragment="h-faster-startup-steadier-graphs-and-less-indexing-work">Faster startup, steadier graphs, and less indexing work</h2>
+<p xmlns="http://www.w3.org/1999/xhtml">K-Plex now restores the saved graph and web-link index more efficiently, prioritizes the graph you’re viewing, and avoids repeated rebuilds when files change during startup. Prose-only edits keep nodes, gate counts, and cross-links stable (no more flickering of the graph as you type your note). Changes to links, tags, or ontology still update the graph real time.</p>
+<table xmlns="http://www.w3.org/1999/xhtml">
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Before</th>
+<th>After</th>
+<th>Time saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First graph node visible on a warm restart</td>
+<td>13.7 s</td>
+<td>12.5 s</td>
+<td><strong>9%</strong></td>
+</tr>
+<tr>
+<td>Index ready on a warm restart</td>
+<td>77.2 s</td>
+<td>30.0 s</td>
+<td><strong>61%</strong></td>
+</tr>
+<tr>
+<td>Restore the saved web-link index</td>
+<td>17.9 s</td>
+<td>7.1 s</td>
+<td><strong>60%</strong></td>
+</tr>
+<tr>
+<td>Recover from two startup interruptions and a late ontology edit</td>
+<td>60.9 s</td>
+<td>7.3 s</td>
+<td><strong>88%</strong></td>
+</tr>
+</tbody>
+</table>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li><strong>Web links.</strong> Cached links are restored in batches while the graph loads. If you add, change, or remove a link during startup, the newer edit takes precedence over the saved cache.</li>
+<li><strong>File and folder changes.</strong> In the controlled recovery test, K-Plex went from two build attempts and a vault-wide source scan to one successful build with no global scan. Deleting the center note can return you to a surviving note in your history while indexing continues.</li>
+<li><strong>Memory and storage.</strong> In component benchmarks, graph compilation took <strong>45% less time</strong> and retained evidence used <strong>19% less memory</strong>. Logical IndexedDB storage fell <strong>20%</strong> in the fixture with repeated link targets. Storage was unchanged in the fixture with dispersed targets.</li>
+</ul>
+<h1 xmlns="http://www.w3.org/1999/xhtml" id="h-other-fixes" data-publication-fragment="h-other-fixes">Other fixes</h1>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li>Offline mobile navigation is improved.</li>
+<li>Fullscreen no longer overlaps the Obsidian interface in Obsidian 1.16.</li>
+<li>Split-pane focus keeps graph history stable.</li>
+<li>Reflow and image or video sizing choices are remembered.</li>
+</ul>
+<h2 xmlns="http://www.w3.org/1999/xhtml" id="h-sources" data-publication-fragment="h-sources">Sources</h2>
+<ul xmlns="http://www.w3.org/1999/xhtml">
+<li><a href="https://github.com/zsviczian/kplex/releases/tag/0.5.2" rel="noopener noreferrer">K-Plex 0.5.2 release</a></li>
+<li><a href="https://community.sketch-your-mind.com/t/k-plex-0-5-2-performance-update/16040/2" rel="noopener noreferrer">K-Plex 0.5.2 performance update</a></li>
+</ul>
